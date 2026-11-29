@@ -1,0 +1,211 @@
+{
+  "schema_version": "1.0.0",
+  "version_id": "eurostat-hbs-exp-t121-pl-nl-2020-v1",
+  "kind": "descriptive_preview",
+  "source_id": "LI-SRC-009",
+  "publisher": "Eurostat",
+  "dataset": "hbs_exp_t121",
+  "doi": "10.2908/hbs_exp_t121",
+  "source_url": "https://ec.europa.eu/eurostat/databrowser/product/view/hbs_exp_t121?lang=en",
+  "source_updated_as_reported": "2025-10-15T23:00:00+0200",
+  "countries": [
+    "PL",
+    "NL"
+  ],
+  "year": 2020,
+  "frequency": "A",
+  "period": "year",
+  "basis": "household",
+  "population": "Private households; national HBS survey populations",
+  "statistic": "mean",
+  "unit": "PPS_HH",
+  "classification": "ECOICOP 2013",
+  "observations": [
+    {
+      "country": "PL",
+      "coicop": "CP01",
+      "value": "4234",
+      "source_flag": null
+    },
+    {
+      "country": "NL",
+      "coicop": "CP01",
+      "value": "3835",
+      "source_flag": null
+    },
+    {
+      "country": "PL",
+      "coicop": "CP02",
+      "value": "440",
+      "source_flag": null
+    },
+    {
+      "country": "NL",
+      "coicop": "CP02",
+      "value": "1025",
+      "source_flag": null
+    },
+    {
+      "country": "PL",
+      "coicop": "CP03",
+      "value": "633",
+      "source_flag": null
+    },
+    {
+      "country": "NL",
+      "coicop": "CP03",
+      "value": "1203",
+      "source_flag": null
+    },
+    {
+      "country": "PL",
+      "coicop": "CP04",
+      "value": "5612",
+      "source_flag": null
+    },
+    {
+      "country": "NL",
+      "coicop": "CP04",
+      "value": "10156",
+      "source_flag": null
+    },
+    {
+      "country": "PL",
+      "coicop": "CP05",
+      "value": "875",
+      "source_flag": null
+    },
+    {
+      "country": "NL",
+      "coicop": "CP05",
+      "value": "1969",
+      "source_flag": null
+    },
+    {
+      "country": "PL",
+      "coicop": "CP06",
+      "value": "810",
+      "source_flag": null
+    },
+    {
+      "country": "NL",
+      "coicop": "CP06",
+      "value": "497",
+      "source_flag": null
+    },
+    {
+      "country": "PL",
+      "coicop": "CP07",
+      "value": "1349",
+      "source_flag": null
+    },
+    {
+      "country": "NL",
+      "coicop": "CP07",
+      "value": "3426",
+      "source_flag": null
+    },
+    {
+      "country": "PL",
+      "coicop": "CP08",
+      "value": "752",
+      "source_flag": null
+    },
+    {
+      "country": "NL",
+      "coicop": "CP08",
+      "value": "1057",
+      "source_flag": null
+    },
+    {
+      "country": "PL",
+      "coicop": "CP09",
+      "value": "879",
+      "source_flag": null
+    },
+    {
+      "country": "NL",
+      "coicop": "CP09",
+      "value": "2549",
+      "source_flag": null
+    },
+    {
+      "country": "PL",
+      "coicop": "CP10",
+      "value": "155",
+      "source_flag": null
+    },
+    {
+      "country": "NL",
+      "coicop": "CP10",
+      "value": "378",
+      "source_flag": null
+    },
+    {
+      "country": "PL",
+      "coicop": "CP11",
+      "value": "588",
+      "source_flag": null
+    },
+    {
+      "country": "NL",
+      "coicop": "CP11",
+      "value": "1430",
+      "source_flag": null
+    },
+    {
+      "country": "PL",
+      "coicop": "CP12",
+      "value": "852",
+      "source_flag": null
+    },
+    {
+      "country": "NL",
+      "coicop": "CP12",
+      "value": "5607",
+      "source_flag": null
+    }
+  ],
+  "provenance": {
+    "api_report_retrieved_at_utc": "2026-11-27T16:19:25.696389+00:00",
+    "actions_run": 46032585277,
+    "artifact_id": 15215615718,
+    "artifact_sha256": "533cd6d815c83bfae6d6e4dc39b4cff2731edbc4436a3f0f921c15f52a1ea204",
+    "report_sha256": "c3f7c8385af0eb0930ec8c2859021c0f5452d8df8666924ac97d0335fc9ae661",
+    "raw_api_body_retained": false,
+    "independent_export": {
+      "filename": "estat_hbs_exp_t121.tsv",
+      "received_date": "2026-11-29",
+      "download_timestamp": "not supplied",
+      "download_url": "not independently observed; operator-supplied export in response to official table request",
+      "sha256": "f0ce9cc54b187eb095b0775a303089ebb4e51426d2a83731a55c7983bba0bcf9",
+      "size_bytes": 317084,
+      "series_rows": 6669,
+      "selected_cells": 24,
+      "matching_values": 24,
+      "matching_flags": 24,
+      "missing_cells": 0,
+      "raw_export_committed": false
+    },
+    "transformations": "Select exact 24 source coordinates; decimal integer values unchanged, labels localized; empty flags represented as null."
+  },
+  "rights": {
+    "regime": "Eurostat statistical data reuse notice; attribution subject to exceptions",
+    "notice_url": "https://ec.europa.eu/eurostat/help/copyright-notice",
+    "review": "2026-11-28 selected aggregate dataset review; no exception identified, no logos or microdata."
+  },
+  "review": {
+    "source_cells": "24_of_24_api_report_and_operator_tsv_match",
+    "scope": "descriptive_display_only",
+    "operator": "accepted_2026-11-29_PR19",
+    "calculation_eligible": false,
+    "production_eligible": false,
+    "accepted_scope": "descriptive_display_only"
+  },
+  "limitations": [
+    "PPS is neither EUR nor PLN, nor a category-specific price index or fixed basket price.",
+    "Household composition and survey methods differ; housing may include imputed rent; 2020 pandemic affected consumption and collection.",
+    "Do not sum as an official total, calculate cash balances, ratios, affordability or paid hours. Null flags do not certify statistical quality.",
+    "Only PL/NL 2020 CP01–CP12 verified; other TSV series and years not admitted."
+  ]
+}

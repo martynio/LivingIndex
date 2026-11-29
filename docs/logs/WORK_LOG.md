@@ -385,3 +385,26 @@ See [WORK_PROTOCOL](../governance/WORK_PROTOCOL.md) for required fields; see [HA
 - **Contributor:** operator explicit decision; ChatGPT (GPT-6.2, GitHub connector).
 - **Baseline:** reviewed PR #18 head `a1e9fb5e6fa00c0854694a205890f6fd14e276d1`; main `09e3f4e2a23f57d8ea349cd87eff7f285dd915f6`.
 - **Decision:** accept gus-hbs-pl-2020-v1 for descriptive display only, preserve observations, source definitions and limitations; update manifest, snapshot, registry, localized labels and status/roadmap/handoff. No production calculation approval. Merge authorized; LI-006D review next.
+
+## LI-LOG-0038 — Verify GUS acceptance merge and start LI-006D
+
+- **Date:** 2026-11-28.
+- **Contributor:** operator authorized PR #18 merge and LI-006D; ChatGPT (GPT-6.2, GitHub connector, web review, local Python).
+- **Checkpoint:** PR #18 merged at `ceaad5367c8f5b5c02f2cc516041973dfe2c2f71`, main identical. Acceptance metadata, nine localized GUS values and empty calculation inventory checked before merge; Pages status not independently confirmed.
+- **Evidence:** [LI-006D PPS review](../project/LI-006D-PPS-ADMISSION-REVIEW.md); original archive and report hashes independently matched, 24/24 coordinate/flag checks, 4/4 secondary NL matches; metadata and reuse reviewed. Independent official JSON-stat/SDMX/TSV cells inaccessible; local Git DNS failure. No full regression/browser rerun.
+- **Result:** descriptive GUS acceptance checkpoint PASS; PPS official reconciliation OPEN. Draft review only, no numerical promotion or UI change. Next operator supplies official raw TSV/SDMX export for comparison.
+
+## LI-LOG-0039 — Reconcile operator-supplied Eurostat TSV and stage PPS descriptive candidate
+
+- **Date:** 2026-11-29.
+- **Contributor:** operator supplied requested TSV; ChatGPT (GPT-6.2, local Python, GitHub connector, JS read-back assertions).
+- **Baseline:** main `ceaad5367c8f5b5c02f2cc516041973dfe2c2f71`; existing draft PR #19 head `b1997b00945d2c71ae5d0463927205ad77ee77e3`; implementation checkpoint `bc303f7317a9a4c30a588f6090e1d07fcf1ae865`.
+- **Evidence:** [LI-006D review](../project/LI-006D-PPS-ADMISSION-REVIEW.md); exact TSV and archive/report digests, 24/24 values and flags match; 72/72 localized PPS cells, 15/15 national cells, 45/45 catalogue cards, source/rights links, unchanged accepted snapshots and engines. Empty calculation inventory. Exact TSV download timestamp and transport not independently observed. Full shell/browser/regression NOT RUN; local git DNS failure.
+- **Scope:** versioned candidate, manifest, three localized static PPS tables and catalogue cards, registry, shell verifier and documentation. No engine, workflow, approved calculation input, raw file publication or additional years. Await explicit descriptive-only operator acceptance of PR #19; LI-006E next after merge checkpoint.
+
+## LI-LOG-0040 — Operator accepts Eurostat PPS descriptive preview
+
+- **Date:** 2026-11-29.
+- **Contributor:** explicit operator decision; ChatGPT (GPT-6.2, GitHub connector, local Python).
+- **Baseline:** reviewed PR #19 head `7d42ed8bf9a660180a53f3af6ffaa76775cbac56`, main `ceaad5367c8f5b5c02f2cc516041973dfe2c2f71`.
+- **Evidence:** re-read original uploaded TSV/ZIP, matching SHA-256 hashes and 24/24 coordinates, values and flags. Decision limited to the exact descriptive version; manifest, snapshot, registry, three locale labels and status updated. No changed source values, no production calculation approval. Merge authorized; LI-006E next after checkpoint.

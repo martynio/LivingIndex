@@ -23,6 +23,15 @@
       "allowed_use": "descriptive_preview_only",
       "calculation_eligible": false,
       "operator_decision": "2026-11-28 PR #18"
+    },
+    {
+      "version_id": "eurostat-hbs-exp-t121-pl-nl-2020-v1",
+      "path": "eurostat-hbs-exp-t121-pl-nl-2020-v1.json",
+      "source_id": "LI-SRC-009",
+      "status": "ACCEPTED_DESCRIPTIVE_PREVIEW",
+      "allowed_use": "descriptive_preview_only",
+      "calculation_eligible": false,
+      "operator_decision": "2026-11-29 PR #19"
     }
   ]
 }

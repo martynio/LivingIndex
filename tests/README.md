@@ -46,3 +46,7 @@ The shell verifier now checks the CBS descriptive candidate manifest, snapshot a
 ## LI-006C
 
 Shell verifier extended to check GUS snapshot values, manifest membership, fixed PL/2020 context and three source/reuse anchors. Full execution remains required; [evidence](../docs/project/LI-006C-GUS-DESCRIPTIVE-PREVIEW.md).
+
+## LI-006D
+
+The shell verifier additionally checks the fixed PPS candidate, exact 24 keyed values in each localized table, 12 rows, source/reuse links and manifest flags; browser checks include table visibility. Full shell/browser runs are still required. See [review](../docs/project/LI-006D-PPS-ADMISSION-REVIEW.md) for actual Python TSV/report reconciliation and committed-source checks.

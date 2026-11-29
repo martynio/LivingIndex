@@ -1,8 +1,8 @@
 # LI-002 — Source registry (research candidates)
 
-**Checked:** 2026-11-27 · **Status:** 16 registered sources; complete HBS research matrix, two accepted descriptive versions (CBS and GUS), not production calculation approval.
+**Checked:** 2026-11-29 · **Status:** 16 registered sources; complete reconciled HBS matrix, three accepted descriptive versions (CBS, GUS and Eurostat), not production calculation approval.
 
-The canonical machine-readable index is [SOURCE_REGISTRY.csv](SOURCE_REGISTRY.csv). IDs are stable references, not ranking scores. Every registered claim is backed by the linked **primary publisher** webpage. The complete 24-cell HBS research matrix is documented; one verified descriptive CBS version accepted by operator. No production calculation dataset is approved.
+The canonical machine-readable index is [SOURCE_REGISTRY.csv](SOURCE_REGISTRY.csv). IDs are stable references, not ranking scores. Every registered claim is backed by the linked **primary publisher** webpage. The complete 24-cell HBS research matrix is documented; three verified descriptive CBS/GUS/Eurostat versions accepted by operator. No production calculation dataset is approved.
 
 ## Source inventory
 
@@ -16,7 +16,7 @@ The canonical machine-readable index is [SOURCE_REGISTRY.csv](SOURCE_REGISTRY.cs
 | LI-SRC-006 | GUS (PL) | Household income and spending | 2025 household-budget publication and publicly linked historical archive | Single publication checked; historical harmonization **unverified** |
 | LI-SRC-007 | CBS (NL) | Household expenditure microdata | CBS microdata listing 1978–2004, 2012, 2013, 2015, 2020 | **Not approved for redistribution**; avoid using as public data |
 | LI-SRC-008 | Eurostat | Life satisfaction survey | EU-SILC indicator `ilc_pw01`, 2022 wave, score 0–10 | Candidate, not % respondents satisfied |
-| LI-SRC-009 | Eurostat | HBS household mean expenditure | Exact table `hbs_exp_t121`, 1988–2020 table coverage; PL/NL 2020 country wave confirmed in official metadata | **24/24 CP01–CP12 2020 PL/NL/PPS_HH cells retrieved; independent official reconciliation and production approval pending** |
+| LI-SRC-009 | Eurostat | HBS household mean expenditure | Exact table `hbs_exp_t121`, 1988–2020 table coverage; PL/NL 2020 country wave confirmed in official metadata | **24/24 CP01–CP12 2020 PL/NL/PPS_HH values and flags reconciled with supplied TSV; descriptive preview accepted only** |
 | LI-SRC-010 | Eurostat | HBS expenditure structure by household type | Exact table `hbs_str_t224`, 1988–2020; per-mille proportions | **Not equivalent to absolute expenditure** |
 | LI-SRC-011 | CBS (NL) | 2020 household income / expenditure public summary | CBS article cites annual disposable income, expenditure and savings for 2015/2020 | 2020 publication flags preliminary figures; COVID spending anomaly |
 | LI-SRC-012 | Eurostat | Model annual net earnings | [earn_nt_net](https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table?lang=en), family/earnings cases | Candidate, not HBS observed income |
@@ -78,3 +78,7 @@ See [complete HBS matrix](HBS_2020_MATRIX_RUN_EVIDENCE.md) and [LI-006B CBS revi
 ## LI-006C update
 
 See [GUS descriptive candidate](../project/LI-006C-GUS-DESCRIPTIVE-PREVIEW.md). CBS descriptive version accepted; GUS 2020 three published values accepted for descriptive display only on 2026-11-28. No production calculation inputs.
+
+## LI-006D update — 2026-11-29
+
+[Review](../project/LI-006D-PPS-ADMISSION-REVIEW.md): separately supplied Eurostat TSV matches 24/24 report values and flags. Only this fixed scope is accepted for descriptive display by operator decision on 2026-11-29 (PR #19); other years and calculations remain unapproved.
