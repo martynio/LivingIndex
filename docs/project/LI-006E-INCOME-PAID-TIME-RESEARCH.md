@@ -1,0 +1,49 @@
+# LI-006E — Income and paid-time model: source contract
+
+**Date:** 2026-11-29 · **State:** research started; numeric extraction and scenario decision OPEN. No new approved calculation dataset.
+
+## Accepted baseline
+
+Operator approved PR #19, eurostat-hbs-exp-t121-pl-nl-2020-v1 for descriptive display only, and authorized LI-006E. Merge [2c70a5a](https://github.com/martynio/LivingIndex/commit/2c70a5ad9bee6bac62e2e479a1115e6207f70024) independently verified identical to main. Accepted head 2bd7f9d4e72c2f0c4bcc207db14b1b354ce4db24. Independently reread uploaded TSV and ZIP with Python, all 24 source values and flags agree, archive/report/TSV SHA-256 match previous evidence, 72/72 localized PPS cells read back after acceptance edits. Three accepted descriptive versions, 29 observations, approved_versions empty. Combined status empty; deployment not independently confirmed. No full shell/browser or economic regression rerun during acceptance.
+
+## Objective and explicit decision boundary
+
+Find an annual national-currency modeled net wage and annual paid-hours denominator for a transparently defined worker reference profile in PL/NL, 2020. First proposed profile: single adult, no children, 100% average worker wage, full-time. This is a standardized research scenario, not an observed representative person or the operator's household. A single-worker scenario avoids family allowance allocation. It does not estimate the balance of average household expenditure. Other family cases and years remain separate. The operator must accept the precise assumptions and limitations before admitting calculated outputs. No real model has yet been validated.
+
+## Candidate source selection
+
+### Numerator — Eurostat earn_nt_net (existing LI-SRC-012)
+
+[Official table](https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table?lang=en), DOI 10.2908/earn_nt_net; [metadata](https://ec.europa.eu/eurostat/cache/metadata/en/earn_net_esms.htm), sections 3.3–3.4, 19, and [EEA Eurostat case dictionary](https://dd.eionet.europa.eu/vocabulary/eurostat/ecase/view). Reviewed 2026-11-29. Annual illustrative tax-benefit model, gross cash earnings less employee social contributions and income tax, plus applicable family allowances (none for this childless case). Not measured payroll net or total disposable income; nonstandard deductions and household circumstances not represented. The metadata identifies OECD as the compiler through 2023, JRC/EUROMOD from 2024; do not silently splice regimes. 2020 remains the anchor. Metadata general scope B–N from 2008, but national coverage exceptions must be checked.
+
+Requested coordinates: freq=A, estruct=NET, ecase=P1_NCH_AW100, time=2020. PL currency=NAC (PLN), NL currency=EUR (the national currency for NL). Do not require NAC NL when EUR is the appropriate published cell. Do not use the PPS-focused earn_nt_netft table or convert PPS to cash. Preserve source units and flags. Actual 2020 selected cells not yet retrieved.
+
+### Denominator — Eurostat lc_nnum2_r2 (new source lead; no canonical registry ID yet)
+
+[Official table](https://ec.europa.eu/eurostat/databrowser/view/lc_nnum2_r2/default/table?lang=en), DOI 10.2908/lc_nnum2_r2; [LCS metadata](https://ec.europa.eu/eurostat/cache/metadata/en/lcs_r2_esms.htm), sections 3.3, 3.6, 3.8, 5 and [Eurostat definitions](https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Labour_cost_structural_statistics_-_levels); [EEA Eurostat labour-cost indicator dictionary](https://dd.eionet.europa.eu/vocabulary/eurostat/indic_lc/view). 2020 LCS measures full-calendar-year hours paid including paid leave/holidays and remunerated overtime. Paid hours differ from actual or usual hours worked. Direct average annual paid-hours indicator avoids 52-week multipliers.
+
+Proposed first common business-economy selection: freq=A, sizeclas=GE10 (10+ employees), worktime=FT, indic_lc=HP_SAL_AVG (average annual hours paid per employee), nace_r2=B-N, unit=HR_SAL, geo=PL/NL, time=2020. Codes to be confirmed in actual response axes and label metadata before admission. Retain exact population, national treatment of apprentices/overtime/leave, flags and any definition breaks. LCS is an enterprise survey, not the tax model population. It covers B–S excluding O as mandatory core, with optional extensions; B–N is a deliberately bounded common benchmark, not the entire labour market. If the selected cells are absent do not substitute another size class, activity or worktime silently.
+
+### Population alignment caveat — substantive
+
+OECD [Taxing Wages 2021, Netherlands, section 5.1](https://www.oecd.org/en/publications/taxing-wages-2021_83a87978-en/full-report/component-35.html) reports average wage series including private and public sectors from 2012 because private-only figures were unavailable; historical earnings definition also excludes overtime payments. [Poland, section 5.1](https://www.oecd.org/en/publications/taxing-wages-2021_83a87978-en/full-report/component-38.html) reports wage observations including overtime, bonuses and part-time employees converted to full-time equivalents. These are national descriptions for the 2021 publication, not proof that the revised Eurostat 2020 cells retain identical coverage. Verify current country notes and revision before using. Even with shared B–N and full-time target, LCS size scope, overtime, and national model wage definitions can differ. Do not assert a matched sample, observed average net hourly wage or empirical personal work-time result. If coverage cannot be aligned, propose a separately labeled reference scenario with explicit LCS proxy denominator and population mismatch, or leave the calculated result unavailable; acceptance required for either. Keep actual-hours research lead LI-SRC-013 distinct; LI-SRC-014 equivalised income is not worker wages. SES is gross and four-yearly (2018/2022, not 2020), so it is not a replacement.
+
+## Numerical acquisition gate
+
+Direct official Data Browser opens returned navigation only; following targeted official JSON-stat requests were attempted and not accessible to the reviewer. No numerical income or hours observation admitted. The URLs are deterministic proposed requests, not confirmed successful responses. Obtain original bytes using a normal browser or Eurostat Download filtered TSV/SDMX-CSV export, preserve timestamps, and upload them; prefer small filtered exports rather than full LCS dataset.
+
+- [PL net earnings JSON-stat](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/earn_nt_net?freq=A&estruct=NET&ecase=P1_NCH_AW100&currency=NAC&geo=PL&time=2020).
+- [NL net earnings JSON-stat](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/earn_nt_net?freq=A&estruct=NET&ecase=P1_NCH_AW100&currency=EUR&geo=NL&time=2020).
+- [PL/NL paid hours JSON-stat](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lc_nnum2_r2?freq=A&sizeclas=GE10&worktime=FT&indic_lc=HP_SAL_AVG&nace_r2=B-N&unit=HR_SAL&geo=PL&geo=NL&time=2020).
+
+Validate exact axes, code labels, dimensions, two earnings and two hours values, positive decimal amounts, unique rows, flags, release metadata, retrieval timestamp, raw SHA-256 and independent official export reconciliation. Compare country coverage, source rights, methodology, flagged/missing cases and relevant tax-model limits. Review [Eurostat reuse notice](https://ec.europa.eu/eurostat/help/copyright-notice) for each exact selected source, including OECD origin and any third-party exceptions; no blanket clearance.
+
+## Proposed model after source and scenario gates
+
+For a reference profile with annual net earnings E in local currency and annual paid hours H, reference modeled net per paid hour = E/H. For an explicitly defined cash cost C in same country, currency and reference price year, cost-equivalent paid hours = C*H/E. Use Decimal, no intermediate rounding, positive E/H, nonnegative C, final half-up display to 2 decimals. C must be sourced separately or explicitly user-entered hypothetical cost (not an official price). No PPS to cash, gross to net shortcut, household mean as personal budget, inferred savings, annualization of weekly actual hours, or ratio claiming measured work effort. The existing [engine](../../scripts/economic_engine.py) accepts only hypothetical monetary/time input and must stay unchanged until a separately accepted source-backed scenario contract exists. A new kind must retain source IDs/version/flags and distinguish modeled earnings, surveyed proxy denominator and hypothetical cost. Do not relabel real inputs hypothetical to bypass its gate.
+
+## Acceptance criteria and stop conditions
+
+Source-acquisition PASS requires exact 4 cells with independently checked provenance and definitions, raw digests and independent reconciliation. Scenario-admission PASS separately requires explicit operator acceptance of compatible scope or transparent proxy assumptions and source-specific reuse; missing/flagged/ambiguous cells or incompatible definitions stop numerical promotion. Publication requires deterministic decimal tests, mismatch/missing/negative/zero rejects, no unapproved manifest integration, 3-locale labels and full shell/browser/regression checks. No additional countries/years, national cash balance, new backend, CI or UI work in this research tranche.
+
+**Observed result:** source/method review and acquisition plan completed; 0/4 numeric cells retrieved, no derived result, no code or manifest changes. Existing LI-006D descriptive acceptance remains intact. This is a research draft, not completed real-data work-time implementation.
