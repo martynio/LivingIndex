@@ -1,9 +1,7 @@
 # Living Index — latest contributor handoff
 
-**Updated:** 2026-11-29 · CBS and GUS descriptive versions accepted on main; PPS descriptive version accepted by operator.
+**Updated:** 2026-11-29 · CBS, GUS and Eurostat PPS descriptive versions accepted on main; LI-006E source research started.
 
-- PR #18 merge verified at `ceaad5367c8f5b5c02f2cc516041973dfe2c2f71`; main unchanged, zero approved calculation inputs. Pages deployment not independently confirmed.
-- [PR #19](https://github.com/martynio/LivingIndex/pull/19), [LI-006D review](../project/LI-006D-PPS-ADMISSION-REVIEW.md), LI-LOG-0039. Implementation checkpoint `bc303f7317a9a4c30a588f6090e1d07fcf1ae865`. Operator-supplied TSV matches 24/24 archived report values and flags. Source hashes retained, 72/72 PPS cells, 15/15 national values and 45/45 source cards checked. Preserve original raw TSV/ZIP outside repository. No verified download timestamp or transport; no full browser or regression rerun.
-- Next: merge accepted exact [PPS version](../../data/curated/eurostat-hbs-exp-t121-pl-nl-2020-v1.json) for descriptive display only via PR #19; verify main. Then LI-006E matched income/paid-hours evidence; no new historical years or calculation promotion. See [status](../project/PROJECT_STATUS.md), [roadmap](../project/ROADMAP.md), [work log](WORK_LOG.md).
-
-- LI-LOG-0040: operator accepted PR #19 at `7d42ed8bf9a660180a53f3af6ffaa76775cbac56` on 2026-11-29; 24/24 TSV/API values and flags independently rechecked again. No calculation approval.
+- PR #19 merge verified at `2c70a5ad9bee6bac62e2e479a1115e6207f70024`; main identical, 29 accepted descriptive observations, zero approved calculation inputs. Pages deployment not independently confirmed.
+- [LI-006E source contract](../project/LI-006E-INCOME-PAID-TIME-RESEARCH.md) / LI-LOG-0041: single childless 100% AW reference profile proposed; earn_nt_net PL NAC/NL EUR and lc_nnum2_r2 FT annual paid hours B–N GE10. Four exact source cells not yet obtained. OECD national descriptions show potential sector/overtime mismatch; distinguish modeled scenario from observed rate.
+- Next: acquire three targeted raw JSON-stat responses or two filtered TSV/SDMX exports; reconcile values, flags, metadata, rights and alignment before proposing a source-backed calculation contract for explicit acceptance. Existing hypothetical engine unchanged. No PPS-to-cash, historical expansion, or production promotion. See [status](../project/PROJECT_STATUS.md), [roadmap](../project/ROADMAP.md), [work log](WORK_LOG.md).
