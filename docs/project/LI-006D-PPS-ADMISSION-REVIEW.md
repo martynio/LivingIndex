@@ -1,6 +1,6 @@
 # LI-006D — Eurostat PPS admission review
 
-**Date:** 2026-11-28 · **State:** research verification started; independent official reconciliation OPEN; no numeric dashboard admission.
+**Date:** 2026-11-29 · **State:** supplied TSV reconciliation PASS; descriptive candidate ready for operator review; no production calculation approval.
 
 ## Accepted baseline
 
@@ -29,3 +29,15 @@ Operator accepted PR #18 and gus-hbs-pl-2020-v1 for descriptive display only and
 ## Result
 
 Research review and artifact integrity PASS; independent official reconciliation OPEN. No snapshot, manifest, registry, dashboard, engine, or workflow modifications in this tranche. No full browser or regression run. This draft PR preserves the actual state and gives a specific unblock path.
+
+## 2026-11-29 — Independent TSV reconciliation and descriptive candidate
+
+Operator supplied the requested unedited-looking Eurostat-format TSV, `estat_hbs_exp_t121.tsv`, received 2026-11-29. Raw file size 317084 bytes; SHA-256 `f0ce9cc54b187eb095b0775a303089ebb4e51426d2a83731a55c7983bba0bcf9`. Exact download URL, download timestamp and transport authenticity were not independently observed; the file was supplied in response to the official-export request. The reviewer does not assert a fresh direct Eurostat network retrieval. Archive and JSON SHA-256 independently recomputed and matched the previously recorded digests.
+
+Local Python standard-library csv/json/zipfile/hashlib/re checks: parse TSV with tab separator and UTF-8 BOM handling; first header exactly `freq,coicop,unit,geo\\TIME_PERIOD`; select the trimmed 2020 column; require exactly one row for each A/CP01–CP12/PPS_HH/PL or NL coordinate; parse each selected integer and any whitespace-separated source flag, compare by country/category with the archived report. **24/24 unique coordinates, 24/24 values, 24/24 flags, 0 missing**. All selected flags absent in both sources; not a quality certificate. 6669 series rows and seven year columns (1988, 1994, 1999, 2005, 2010, 2015, 2020) exist in the TSV; none outside the fixed 24-cell scope was admitted or numerically verified. No change to original values. HBS-2020-03 cell reconciliation PASS for these supplied TSV/API-report pairs; raw original JSON-stat response hash remains independently unverifiable, and other methodological/production gates remain open.
+
+[Versioned candidate](../../data/curated/eurostat-hbs-exp-t121-pl-nl-2020-v1.json) records both file hashes, source attribution, scope, flags and limitations. Full TSV and ZIP are not committed; retain original files for reproducibility. [Manifest](../../data/curated/manifest.json) lists one pending PPS descriptive candidate and two accepted national descriptive versions; approved_versions remains empty. Three localized static 12-row tables show the same 24 source values with no calculation, currency conversion, ratio, total or work-hour result. Existing PPS category selector remains a reference-code selector; it does not filter the full table. No runtime external requests. Updated LI-SRC-009 cards/registry and shell verifier. Rights and methodology remain as reviewed above, specifically for descriptive aggregate display, not production calculation clearance.
+
+Read-back at implementation checkpoint `bc303f7317a9a4c30a588f6090e1d07fcf1ae865` using GitHub connector and JS assertions: candidate matches all 24 Python-verified observations; 72/72 PPS cells, 15/15 previously accepted CBS/GUS cells and 45/45 source cards/links/country contexts match; both source links per PPS table, 12 unique category rows and absence of forms/scripts/inputs within the PPS table section checked. CBS and GUS snapshot blobs, dashboard JS and Python economic engine blobs identical to main. Full Python shell verifier (extended static and browser assertions), browser and arithmetic/HBS regression NOT RUN; local git ls-remote failed DNS. No live candidate deployment. This addendum supersedes the earlier open-export status without erasing the audit history.
+
+**Gate:** ready for explicit operator review of this exact descriptive version only. Do not merge or mark accepted until operator approval; LI-006E remains a separate matched earnings/paid-hours research gate. No historical expansion, production calculation input or final release approval.
