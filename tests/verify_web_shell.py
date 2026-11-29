@@ -60,6 +60,20 @@ def static():
             assert all(x.get_text(strip=True)==x['data-value'] for x in displayed),rel
             assert {x['href'] for x in section.select('a[href]')}=={gus['source_url'],gus['rights']['notice_url'],gus['corroboration'][0]['url']},rel
             assert not section.find_all(['input','script','form']),rel
+            pps=json.loads((data_dir/'eurostat-hbs-exp-t121-pl-nl-2020-v1.json').read_text(encoding='utf-8'))
+            assert pps['review']['calculation_eligible'] is False and pps['review']['production_eligible'] is False,rel
+            assert any(x['version_id']==pps['version_id'] and x['calculation_eligible'] is False for x in inventory['descriptive_preview_candidates']+inventory['descriptive_preview_versions']),rel
+            expected={(f'CP{i:02}',country) for i in range(1,13) for country in ('PL','NL')}
+            assert len(pps['observations'])==24 and {(o['coicop'],o['country']) for o in pps['observations']}==expected,rel
+            assert all(o['source_flag'] is None for o in pps['observations']),rel
+            section=s.select_one('#pps-descriptive-preview')
+            assert section and section['data-version']==pps['version_id'] and section['data-year']=='2020' and section['data-unit']=='PPS_HH',rel
+            cells=section.select('td[data-coicop][data-country][data-value]')
+            assert len(cells)==24 and len(section.select('tbody tr'))==12,rel
+            assert {(x['data-coicop'],x['data-country']):x['data-value'] for x in cells}=={(o['coicop'],o['country']):o['value'] for o in pps['observations']},rel
+            assert all(x.get_text(strip=True)==x['data-value'] for x in cells),rel
+            assert {x['href'] for x in section.select('a[href]')}=={pps['source_url'],pps['rights']['notice_url']},rel
+            assert not section.find_all(['input','script','form']),rel
             assert all(not x.get('value') for x in s.find_all('input')),rel
             assert all(x.get('id') and s.find('label',attrs={'for':x['id']}) for x in s.find_all(['input','select'])),rel
         else:
@@ -74,6 +88,9 @@ def static():
                 continue
             if route=='dashboard' and h in ("https://stat.gov.pl/files/gfx/portalinformacyjny/pl/defaultaktualnosci/5486/9/15/1/budzety_gospodarstw_domowych_w_2020.pdf","https://stat.gov.pl/download/gfx/portalinformacyjny/pl/defaultaktualnosci/5486/3/20/1/sytuacja_gospodarstw_domowych_w_2020_w_swietle_wynikow_badania_budzetow_gospodarstw_domowych.pdf","https://bip.stat.gov.pl/kontakt/ponowne-wykorzystywanie-informacji-sektora-publicznego/?pdf=1"):
                 assert a.name=='a' and a.find_parent(id='gus-descriptive-preview') and 'noreferrer' in a.get('rel',[]),rel
+                continue
+            if route=='dashboard' and h in ("https://ec.europa.eu/eurostat/databrowser/product/view/hbs_exp_t121?lang=en","https://ec.europa.eu/eurostat/help/copyright-notice"):
+                assert a.name=='a' and a.find_parent(id='pps-descriptive-preview') and 'noreferrer' in a.get('rel',[]),rel
                 continue
             if route=='dashboard' and h in ("https://www.cbs.nl/nl-nl/cijfers/detail/86272NED","https://www.cbs.nl/en-gb/over-ons/website/copyright"):
                 assert a.name=='a' and a.find_parent(id='cbs-descriptive-preview') and 'noreferrer' in a.get('rel',[]),rel
@@ -136,6 +153,8 @@ def browser_checks(out):
                             assert page.locator('#panel-pps').is_visible() and not page.locator('#panel-budget').is_visible()
                             page.locator('#pps-category').select_option('CP12')
                             assert page.locator('#pps-selected').inner_text()=='CP12'
+                            assert page.locator('#pps-descriptive-preview tbody tr:visible').count()==12
+                            assert page.locator('#pps-descriptive-preview td[data-coicop="CP12"][data-country="NL"]').inner_text()=='5607'
                             page.locator('#dashboard-mode').select_option('time')
                             page.locator('#time-net').fill('2000')
                             page.locator('#time-hours').fill('160')
