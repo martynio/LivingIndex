@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "version_id": "eurostat-hbs-exp-t121-pl-nl-2020-v1",
-  "kind": "descriptive_preview_candidate",
+  "kind": "descriptive_preview",
   "source_id": "LI-SRC-009",
   "publisher": "Eurostat",
   "dataset": "hbs_exp_t121",
@@ -197,9 +197,10 @@
   "review": {
     "source_cells": "24_of_24_api_report_and_operator_tsv_match",
     "scope": "descriptive_display_only",
-    "operator": "pending_PR19_acceptance",
+    "operator": "accepted_2026-11-29_PR19",
     "calculation_eligible": false,
-    "production_eligible": false
+    "production_eligible": false,
+    "accepted_scope": "descriptive_display_only"
   },
   "limitations": [
     "PPS is neither EUR nor PLN, nor a category-specific price index or fixed basket price.",
