@@ -43,3 +43,7 @@ Do not sum these rows into an asserted official total; see [national budget evid
 ## Gate
 
 HBS-2020-01 PARTIAL (artifact and timestamp verified, API body not retained); HBS-2020-02 PASS for all 24 research-report coordinates and values; HBS-2020-03 OPEN (partial secondary corroboration only); HBS-2020-04/05/06 OPEN (methodology, production reuse/approval, aligned income and paid hours). Next review exact national budget definitions, approve a bounded scenario contract and synchronize registry/catalogue status in a separately scoped change. No calculations, UI edits, production promotion or stage closure.
+
+## 2026-11-29 — TSV follow-up
+
+[LI-006D reconciliation](../project/LI-006D-PPS-ADMISSION-REVIEW.md) compares the original report with the operator-supplied TSV; 24/24 values and flags match. HBS-2020-03 PASS for this bounded file-to-report reconciliation. Historical gate text above records the earlier state. Raw original API body, download transport of the supplied TSV, other years and production eligibility remain unverified or unapproved. PPS descriptive candidate awaits operator acceptance.
