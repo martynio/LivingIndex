@@ -1,7 +1,7 @@
 # Living Index — latest contributor handoff
 
-**Updated:** 2026-11-28 · CBS and GUS descriptive versions accepted on main; LI-006D independent PPS review started.
+**Updated:** 2026-11-29 · CBS and GUS descriptive versions accepted on main; PPS descriptive candidate ready for operator review.
 
-- PR #18 merge verified at `ceaad5367c8f5b5c02f2cc516041973dfe2c2f71`; main identical, accepted CBS and GUS descriptive versions, zero approved calculation inputs. Pages deployment not independently confirmed.
-- [LI-006D review](../project/LI-006D-PPS-ADMISSION-REVIEW.md) / LI-LOG-0038: original artifact re-downloaded and digests matched; 24/24 coordinate checks and 4/4 secondary NL matches. Independent official export remains inaccessible to reviewer.
-- Next: obtain original official TSV or SDMX-CSV export, compare all 24 observations and flags before staging PPS numerical descriptive candidate. No promotion, direct cash comparison or work-hour calculation. Full browser/regression gates open. See [status](../project/PROJECT_STATUS.md), [roadmap](../project/ROADMAP.md), [work log](WORK_LOG.md).
+- PR #18 merge verified at `ceaad5367c8f5b5c02f2cc516041973dfe2c2f71`; main unchanged, zero approved calculation inputs. Pages deployment not independently confirmed.
+- [PR #19](https://github.com/martynio/LivingIndex/pull/19), [LI-006D review](../project/LI-006D-PPS-ADMISSION-REVIEW.md), LI-LOG-0039. Implementation checkpoint `bc303f7317a9a4c30a588f6090e1d07fcf1ae865`. Operator-supplied TSV matches 24/24 archived report values and flags. Source hashes retained, 72/72 PPS cells, 15/15 national values and 45/45 source cards checked. Preserve original raw TSV/ZIP outside repository. No verified download timestamp or transport; no full browser or regression rerun.
+- Next: explicitly accept exact [PPS version](../../data/curated/eurostat-hbs-exp-t121-pl-nl-2020-v1.json) for descriptive display only, update manifest/snapshot/labels/registry and merge PR #19, verify main. Then LI-006E matched income/paid-hours evidence; no new historical years or calculation promotion. See [status](../project/PROJECT_STATUS.md), [roadmap](../project/ROADMAP.md), [work log](WORK_LOG.md).
