@@ -401,3 +401,10 @@ See [WORK_PROTOCOL](../governance/WORK_PROTOCOL.md) for required fields; see [HA
 - **Baseline:** main `ceaad5367c8f5b5c02f2cc516041973dfe2c2f71`; existing draft PR #19 head `b1997b00945d2c71ae5d0463927205ad77ee77e3`; implementation checkpoint `bc303f7317a9a4c30a588f6090e1d07fcf1ae865`.
 - **Evidence:** [LI-006D review](../project/LI-006D-PPS-ADMISSION-REVIEW.md); exact TSV and archive/report digests, 24/24 values and flags match; 72/72 localized PPS cells, 15/15 national cells, 45/45 catalogue cards, source/rights links, unchanged accepted snapshots and engines. Empty calculation inventory. Exact TSV download timestamp and transport not independently observed. Full shell/browser/regression NOT RUN; local git DNS failure.
 - **Scope:** versioned candidate, manifest, three localized static PPS tables and catalogue cards, registry, shell verifier and documentation. No engine, workflow, approved calculation input, raw file publication or additional years. Await explicit descriptive-only operator acceptance of PR #19; LI-006E next after merge checkpoint.
+
+## LI-LOG-0040 — Operator accepts Eurostat PPS descriptive preview
+
+- **Date:** 2026-11-29.
+- **Contributor:** explicit operator decision; ChatGPT (GPT-6.2, GitHub connector, local Python).
+- **Baseline:** reviewed PR #19 head `7d42ed8bf9a660180a53f3af6ffaa76775cbac56`, main `ceaad5367c8f5b5c02f2cc516041973dfe2c2f71`.
+- **Evidence:** re-read original uploaded TSV/ZIP, matching SHA-256 hashes and 24/24 coordinates, values and flags. Decision limited to the exact descriptive version; manifest, snapshot, registry, three locale labels and status updated. No changed source values, no production calculation approval. Merge authorized; LI-006E next after checkpoint.
