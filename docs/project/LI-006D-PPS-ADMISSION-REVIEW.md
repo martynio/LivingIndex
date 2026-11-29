@@ -1,6 +1,6 @@
 # LI-006D — Eurostat PPS admission review
 
-**Date:** 2026-11-29 · **State:** supplied TSV reconciliation PASS; descriptive candidate ready for operator review; no production calculation approval.
+**Date:** 2026-11-29 · **State:** supplied TSV reconciliation PASS; descriptive version accepted by operator; no production calculation approval.
 
 ## Accepted baseline
 
@@ -41,3 +41,7 @@ Local Python standard-library csv/json/zipfile/hashlib/re checks: parse TSV with
 Read-back at implementation checkpoint `bc303f7317a9a4c30a588f6090e1d07fcf1ae865` using GitHub connector and JS assertions: candidate matches all 24 Python-verified observations; 72/72 PPS cells, 15/15 previously accepted CBS/GUS cells and 45/45 source cards/links/country contexts match; both source links per PPS table, 12 unique category rows and absence of forms/scripts/inputs within the PPS table section checked. CBS and GUS snapshot blobs, dashboard JS and Python economic engine blobs identical to main. Full Python shell verifier (extended static and browser assertions), browser and arithmetic/HBS regression NOT RUN; local git ls-remote failed DNS. No live candidate deployment. This addendum supersedes the earlier open-export status without erasing the audit history.
 
 **Gate:** ready for explicit operator review of this exact descriptive version only. Do not merge or mark accepted until operator approval; LI-006E remains a separate matched earnings/paid-hours research gate. No historical expansion, production calculation input or final release approval.
+
+## Operator decision — 2026-11-29
+
+Operator explicitly accepted PR #19 at reviewed head `7d42ed8bf9a660180a53f3af6ffaa76775cbac56` and eurostat-hbs-exp-t121-pl-nl-2020-v1 for descriptive display only. Local Python independently reread original TSV and ZIP, recomputed both file hashes and report hash, and confirmed 24/24 unique coordinates, values and flags; all observations preserved. Snapshot, manifest, three locale labels and registry record acceptance. Both eligibility flags remain false; approved_versions remains empty. Merge authorized, followed by LI-006E source and model research. No acceptance of calculated results or final release.
