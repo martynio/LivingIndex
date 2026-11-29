@@ -408,3 +408,11 @@ See [WORK_PROTOCOL](../governance/WORK_PROTOCOL.md) for required fields; see [HA
 - **Contributor:** explicit operator decision; ChatGPT (GPT-6.2, GitHub connector, local Python).
 - **Baseline:** reviewed PR #19 head `7d42ed8bf9a660180a53f3af6ffaa76775cbac56`, main `ceaad5367c8f5b5c02f2cc516041973dfe2c2f71`.
 - **Evidence:** re-read original uploaded TSV/ZIP, matching SHA-256 hashes and 24/24 coordinates, values and flags. Decision limited to the exact descriptive version; manifest, snapshot, registry, three locale labels and status updated. No changed source values, no production calculation approval. Merge authorized; LI-006E next after checkpoint.
+
+## LI-LOG-0041 — Verify PPS acceptance merge and start LI-006E
+
+- **Date:** 2026-11-29.
+- **Contributor:** operator authorized PR #19 merge and LI-006E; ChatGPT (GPT-6.2, local Python, GitHub connector, official publisher web review).
+- **Checkpoint:** PR #19 merged at `2c70a5ad9bee6bac62e2e479a1115e6207f70024`; main identical. Original TSV/ZIP independently reread, 24/24 values and flags; acceptance metadata and 72/72 localized PPS cells checked before merge; three descriptive versions, zero calculation versions. Deployment not independently confirmed; full regression/browser not rerun.
+- **Scope/evidence:** [LI-006E contract](../project/LI-006E-INCOME-PAID-TIME-RESEARCH.md); earn_nt_net model and lc_nnum2_r2 annual paid-hours candidate; specific proposed worker profile, four target coordinates and official acquisition links. OECD country descriptions reveal potential population/overtime mismatch; no claim of exact match. Direct data access unsuccessful, 0/4 cells retrieved; source-specific rights and scenario acceptance open.
+- **Result:** source research started; no numerical model output, code, registry, manifest or dashboard edits. Draft PR for review and continuation upon original Eurostat export retrieval. No calculation or final release authorization.
