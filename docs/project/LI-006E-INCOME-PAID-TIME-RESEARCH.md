@@ -58,3 +58,24 @@ Operator pasted the JSON-stat 2.0 response for the targeted lc_nnum2_r2 request.
 | NL | 2070 | 0 |
 
 Source: Eurostat lc_nnum2_r2, DOI 10.2908/LC_NNUM2_R2; business economy B–N, enterprises with at least 10 employees, 2020. Values transcribed without numerical transformation. Received as pasted text on 2026-11-30, not as the original response file; original byte digest, actual retrieval timestamp, transport and independent TSV reconciliation remain unverified. No new net earnings cells supplied. Acquisition progress: 2/4 values received; full provenance gate remains open. Preserve both hours values as research evidence only. No hourly rate, model implementation, descriptive admission or production calculation approval. Request the two remaining earnings responses and preferably original JSON files or independent exports for reconciliation.
+
+## 2026-11-30 — Net earnings responses received; four research values available
+
+Operator pasted both targeted JSON-stat 2.0 responses from EARN_NT_NET. Both identify ESTAT, structure version 21.1, dataset update 2026-11-10T11:00:00+0100. Each declares axes [freq,currency,estruct,ecase,geo,time], sizes [1,1,1,1,1,1], singleton A/NET/P1_NCH_AW100/2020, geo PL or NL, currency NAC for PL and EUR for NL. The earnings case label explicitly identifies a single person without children earning 100% of average earnings. Both value maps use index 0; all positions-with-no-data lists empty and no status member present. Absence of flags is not a quality certificate. Source is Eurostat earn_nt_net, DOI 10.2908/EARN_NT_NET; tax-benefit modeled annual net earnings, not a directly observed worker paycheck. Pasted responses received 2026-11-30; original bytes, retrieval timestamp and transport not independently verified.
+
+| Country | Annual net earnings (local currency) | Annual paid hours (LCS) | Exploratory reference rate (local currency / paid hour) |
+| --- | ---: | ---: | ---: |
+| PL | 50545.14 PLN | 2021 | 25.01 PLN/h |
+| NL | 39142.87 EUR | 2070 | 18.91 EUR/h |
+
+All four target coordinates and values received. The two displayed research ratios were checked with integer-cent arithmetic and exact half-up rounding: annual net earnings divided by annual paid hours, no intermediate rounding. This is an exploratory calculation for discussion, not an accepted model, observed mean net hourly wage or production result. LCS population is full-time employees in B–N enterprises with 10+ employees, while the earnings model and its national underlying wage definitions are not established as matched to that population. No cost input, cash balance, affordability comparison or currency conversion was calculated. Existing engine and manifest remain unchanged.
+
+### Remaining provenance and scenario gates
+
+Request original three JSON files saved from the previous PowerShell download, and independently retrieved filtered TSV exports. Eurostat [SDMX 2.1 data-query guide](https://ec.europa.eu/eurostat/en/web/user-guides/data-browser/api-data-access/api-detailed-guidelines/sdmx2-1/data-query) documents key filtering and TSV format. Proposed alternate requests (dimension order from pasted JSON-stat axes; actual TSV response headers must be verified):
+
+- `https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/earn_nt_net/A.NAC.NET.P1_NCH_AW100.PL?format=TSV&startPeriod=2020&endPeriod=2020`
+- `https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/earn_nt_net/A.EUR.NET.P1_NCH_AW100.NL?format=TSV&startPeriod=2020&endPeriod=2020`
+- `https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/lc_nnum2_r2/A.GE10.FT.HP_SAL_AVG.B-N.HR_SAL.PL+NL?format=TSV&startPeriod=2020&endPeriod=2020`
+
+All three direct alternate requests were attempted through reviewer web access on 2026-11-30; inaccessible, no response obtained. This does not establish a publisher outage or validate the request keys. Preserve downloaded bytes, file digests, HTTP status, URLs and retrieval timestamps where available. Verify both values and flags across formats; do not resolve discrepancies by overwriting. Eurostat [reuse notice](https://ec.europa.eu/eurostat/help/copyright-notice) checked again: reuse with attribution generally permitted, identifiable third-party rights excepted; OECD-origin earnings methodology and source-specific approval remain open. After provenance reconciliation, require explicit operator decision on proxy population assumptions before implementing any source-backed scenario. No code, UI, registry or curated manifest changes, no regression/browser tests in this research update.
