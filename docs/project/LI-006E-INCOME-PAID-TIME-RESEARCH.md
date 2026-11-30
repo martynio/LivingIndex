@@ -47,3 +47,14 @@ For a reference profile with annual net earnings E in local currency and annual 
 Source-acquisition PASS requires exact 4 cells with independently checked provenance and definitions, raw digests and independent reconciliation. Scenario-admission PASS separately requires explicit operator acceptance of compatible scope or transparent proxy assumptions and source-specific reuse; missing/flagged/ambiguous cells or incompatible definitions stop numerical promotion. Publication requires deterministic decimal tests, mismatch/missing/negative/zero rejects, no unapproved manifest integration, 3-locale labels and full shell/browser/regression checks. No additional countries/years, national cash balance, new backend, CI or UI work in this research tranche.
 
 **Observed result:** source/method review and acquisition plan completed; 0/4 numeric cells retrieved, no derived result, no code or manifest changes. Existing LI-006D descriptive acceptance remains intact. This is a research draft, not completed real-data work-time implementation.
+
+## 2026-11-30 — Paid-hours response received
+
+Operator pasted the JSON-stat 2.0 response for the targeted lc_nnum2_r2 request. The response identifies ESTAT, LC_NNUM2_R2, structure version 41.1, dataset update 2026-11-16T23:00:00+0100. Dimensions in response order: freq, sizeclas, worktime, indic_lc, nace_r2, unit, geo, time; sizes [1,1,1,1,1,1,2,1]. Singleton codes match A/GE10/FT/HP_SAL_AVG/B-N/HR_SAL/2020. Geo category map NL=0, PL=1; value map 0=2070, 1=2021. All selected positions-with-no-data lists empty. No status member appears in the supplied response; absence of flags is not a quality guarantee.
+
+| Country | Annual paid hours per full-time employee | Flat index |
+| --- | ---: | ---: |
+| PL | 2021 | 1 |
+| NL | 2070 | 0 |
+
+Source: Eurostat lc_nnum2_r2, DOI 10.2908/LC_NNUM2_R2; business economy B–N, enterprises with at least 10 employees, 2020. Values transcribed without numerical transformation. Received as pasted text on 2026-11-30, not as the original response file; original byte digest, actual retrieval timestamp, transport and independent TSV reconciliation remain unverified. No new net earnings cells supplied. Acquisition progress: 2/4 values received; full provenance gate remains open. Preserve both hours values as research evidence only. No hourly rate, model implementation, descriptive admission or production calculation approval. Request the two remaining earnings responses and preferably original JSON files or independent exports for reconciliation.
