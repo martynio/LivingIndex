@@ -432,3 +432,11 @@ See [WORK_PROTOCOL](../governance/WORK_PROTOCOL.md) for required fields; see [HA
 - **Baseline:** PR #20 draft head `dadbdc736e31e3d95e96f645150c8533c2662d09`; main `2c70a5ad9bee6bac62e2e479a1115e6207f70024` unchanged at start.
 - **Evidence:** EARN_NT_NET A/NET/P1_NCH_AW100/2020, PL NAC 50545.14 and NL EUR 39142.87, both index 0; no status member or missing positions. With previously supplied LCS values 2021 and 2070, exploratory rates 25.01 PLN/h and 18.91 EUR/h checked using integer-cent half-up arithmetic. Four of four target values received. Original bytes, retrieval timestamp and independent TSV reconciliation not verified. Direct alternate SDMX queries inaccessible; exact proposed request keys still require response validation. General Eurostat reuse terms reviewed again; third-party exceptions and scenario scope remain open.
 - **Scope:** [LI-006E research](../project/LI-006E-INCOME-PAID-TIME-RESEARCH.md), status, handoff and append-only log. No engine, curated manifest, registry or UI changes; no full tests run. Draft stays open, no approval or merge. Next reconcile original files/alternate TSV exports, then explicitly decide proxy scenario assumptions.
+
+## LI-LOG-0044 — Reconcile LI-006E filtered TSV exports
+
+- **Date:** 2026-11-30.
+- **Contributor:** operator supplied three TSV files; ChatGPT (GPT-6.2, local Python csv/hashlib/Decimal, GitHub connector).
+- **Baseline:** PR #20 draft head `df44a57f5d6cd7c9a077d52126eee07d1a8f339e`; main `2c70a5ad9bee6bac62e2e479a1115e6207f70024` unchanged at start.
+- **Evidence:** exact headers, 2020 column, unique coordinate sets, values and absent flags checked against pasted JSON-stat: 4/4 PASS; three original TSV byte SHA-256 digests recorded in [LI-006E research](../project/LI-006E-INCOME-PAID-TIME-RESEARCH.md). Python Decimal half-up independently reproduces exploratory ratios 25.01 PLN/h and 18.91 EUR/h. Original JSON files and retrieval timestamps/transport evidence not supplied. No raw file publication or new source rights clearance.
+- **Scope/result:** documentation, status, handoff and append-only log. Cross-format reconciliation PASS; original JSON provenance and proxy decision/source rights remain OPEN. Proposed bounded reference-worker scenario for explicit operator acceptance. No engine/registry/manifest/UI changes, no full regression/browser run, no merge or admission.
