@@ -424,3 +424,11 @@ See [WORK_PROTOCOL](../governance/WORK_PROTOCOL.md) for required fields; see [HA
 - **Baseline:** PR #20 draft head `ebd7170acf0d2aed6d6c7374e9fc65e567e2cc04`; main `2c70a5ad9bee6bac62e2e479a1115e6207f70024` unchanged.
 - **Evidence:** LC_NNUM2_R2 response axes and labels match the proposed 2020 A/GE10/FT/HP_SAL_AVG/B-N/HR_SAL scope. Geo map NL=0, PL=1; values NL 2070, PL 2021. No missing positions reported; status member absent. See [source contract](../project/LI-006E-INCOME-PAID-TIME-RESEARCH.md). Original response bytes and retrieval timestamp not supplied; independent export reconciliation pending. Two of four target values received.
 - **Scope/result:** research documentation only; both net earnings responses pending, no numerical promotion or code/manifest/UI changes. No tests run for this documentation update.
+
+## LI-LOG-0043 — Receive both modeled net earnings responses
+
+- **Date:** 2026-11-30.
+- **Contributor:** operator supplied JSON-stat text; ChatGPT (GPT-6.2, GitHub connector, integer-cent JS arithmetic, official web review).
+- **Baseline:** PR #20 draft head `dadbdc736e31e3d95e96f645150c8533c2662d09`; main `2c70a5ad9bee6bac62e2e479a1115e6207f70024` unchanged at start.
+- **Evidence:** EARN_NT_NET A/NET/P1_NCH_AW100/2020, PL NAC 50545.14 and NL EUR 39142.87, both index 0; no status member or missing positions. With previously supplied LCS values 2021 and 2070, exploratory rates 25.01 PLN/h and 18.91 EUR/h checked using integer-cent half-up arithmetic. Four of four target values received. Original bytes, retrieval timestamp and independent TSV reconciliation not verified. Direct alternate SDMX queries inaccessible; exact proposed request keys still require response validation. General Eurostat reuse terms reviewed again; third-party exceptions and scenario scope remain open.
+- **Scope:** [LI-006E research](../project/LI-006E-INCOME-PAID-TIME-RESEARCH.md), status, handoff and append-only log. No engine, curated manifest, registry or UI changes; no full tests run. Draft stays open, no approval or merge. Next reconcile original files/alternate TSV exports, then explicitly decide proxy scenario assumptions.
