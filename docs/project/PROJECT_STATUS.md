@@ -53,3 +53,7 @@ Read [AGENTS.md](../../AGENTS.md), [ROADMAP](ROADMAP.md), [WORK_LOG](../logs/WOR
 ## LI-006E income and paid-time research — 2026-11-29
 
 [Source contract](LI-006E-INCOME-PAID-TIME-RESEARCH.md): Eurostat net earnings case and annual LCS paid-hours indicator identified. All four selected numeric cells received in operator-pasted JSON-stat: PL 50545.14 PLN / 2021 paid hours; NL 39142.87 EUR / 2070 paid hours. Exploratory ratios 25.01 PLN/h and 18.91 EUR/h; not approved outputs. Supplied TSV/JSON-stat text reconciliation PASS 4/4 (coordinates, values and absent flags); SHA-256 recorded for all three TSV files. Original JSON-byte provenance, proxy scenario decision and source-specific reuse approval remain open. Three accepted descriptive versions; zero approved calculation inputs. PR #19 deployment not independently confirmed.
+
+## LI-006E isolated reference worker implementation — 2026-11-30
+
+Operator approved the proxy scenario and reconciled research values. Isolated local-only Python model implemented, three original TSV digests pinned, 6/6 new tests including both actual source countries PASS; exact tested Git blobs verified. Source disposition limited to noncommercial research, original JSON-byte provenance and production/commercial rights remain open. Dashboard integration and full regression/browser tests pending. No new approved calculation inputs or production release. See [contract](LI-006E-INCOME-PAID-TIME-RESEARCH.md).
