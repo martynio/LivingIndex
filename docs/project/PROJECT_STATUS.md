@@ -52,4 +52,4 @@ Read [AGENTS.md](../../AGENTS.md), [ROADMAP](ROADMAP.md), [WORK_LOG](../logs/WOR
 
 ## LI-006E income and paid-time research — 2026-11-29
 
-[Source contract](LI-006E-INCOME-PAID-TIME-RESEARCH.md): Eurostat net earnings case and annual LCS paid-hours indicator identified. Four selected numeric cells not yet obtained; population alignment and reuse approval remain open. Three accepted descriptive versions; zero approved calculation inputs. PR #19 deployment not independently confirmed.
+[Source contract](LI-006E-INCOME-PAID-TIME-RESEARCH.md): Eurostat net earnings case and annual LCS paid-hours indicator identified. Two of four selected numeric cells received in operator-pasted JSON-stat (PL 2021, NL 2070 annual paid hours); original-file provenance, independent reconciliation, both net earnings cells, population alignment and reuse approval remain open. Three accepted descriptive versions; zero approved calculation inputs. PR #19 deployment not independently confirmed.
