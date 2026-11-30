@@ -53,7 +53,7 @@ function mountReference(doc) {
   const country=el("reference-country"),cost=el("reference-cost");
   const localized=v=>doc.documentElement.lang==="en"?v:v.replace(".",",");
   function refresh() {
-    const row=REFERENCE_ROWS[country.value];
+    const row=Object.hasOwn(REFERENCE_ROWS,country.value)?REFERENCE_ROWS[country.value]:null;
     el("reference-results").hidden=true;
     for(const id of ["reference-net","reference-hours","reference-rate","reference-equivalent"])el(id).textContent="—";
     if(!row){el("reference-message").textContent=panel.dataset.invalid;return;}
@@ -117,10 +117,9 @@ function mount(doc, enableReference=false) {
   }
   el("pps-category").addEventListener("change",()=>{el("pps-selected").textContent=el("pps-category").value;});
   el("pps-controls").hidden=false;
-  if(enableReference){
-    const option=el("reference-mode-option");
-    option.hidden=false;option.disabled=false;mountReference(doc);
-  }
+  const option=el("reference-mode-option");
+  if(option){option.hidden=!enableReference;option.disabled=!enableReference;}
+  if(enableReference&&option)mountReference(doc);
   show();
 }
 
