@@ -57,3 +57,7 @@ Read [AGENTS.md](../../AGENTS.md), [ROADMAP](ROADMAP.md), [WORK_LOG](../logs/WOR
 ## LI-006E isolated reference worker implementation — 2026-11-30
 
 Operator approved the proxy scenario and reconciled research values. Isolated local-only Python model implemented, three original TSV digests pinned, 6/6 new tests including both actual source countries PASS; exact tested Git blobs verified. Source disposition limited to noncommercial research, original JSON-byte provenance and production/commercial rights remain open. Dashboard integration and full regression/browser tests pending. No new approved calculation inputs or production release. See [contract](LI-006E-INCOME-PAID-TIME-RESEARCH.md).
+
+## LI-006E.2 local dashboard integration — 2026-11-30
+
+[Contract and verification](LI-006E-INCOME-PAID-TIME-RESEARCH.md): fourth loopback-only reference mode staged in all three locales, versioned frozen values verified against pinned actual TSV files. 6/6 Python, 83/83 new JS, 514/514 reference parity, 61/61 existing JS assertions PASS. Committed-source read-back checks passed; 87 existing displayed national/PPS cells unchanged. Full checkout blocked by Git DNS; Chromium loopback navigation blocked by administrator. Full shell, browser and repository regression gates OPEN. PR #20 unmerged, no production approval or deployment; public-host UI guard is not access control.
