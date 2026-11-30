@@ -50,3 +50,7 @@ Shell verifier extended to check GUS snapshot values, manifest membership, fixed
 ## LI-006D
 
 The shell verifier additionally checks the fixed PPS candidate, exact 24 keyed values in each localized table, 12 rows, source/reuse links and manifest flags; browser checks include table visibility. Full shell/browser runs are still required. See [review](../docs/project/LI-006D-PPS-ADMISSION-REVIEW.md) for actual Python TSV/report reconciliation and committed-source checks.
+
+## LI-006E isolated reference-worker model
+
+Run `python -m unittest discover -s tests -p 'test_reference_worker.py' -v` for parser and rejection checks. For actual-source replay set `LI006E_SOURCE_DIR` to the directory containing the three original TSV files (income_PL.tsv, income_NL.tsv, paid_hours_PL_NL.tsv). Without that environment variable the actual-source test is explicitly skipped. Run the same command with the variable set to exercise both countries and hypothetical cost arithmetic. Original source files remain external to Git; their exact SHA-256 digests are pinned. The model is research-only, not wired to the dashboard or approved manifest. See [contract](../docs/project/LI-006E-INCOME-PAID-TIME-RESEARCH.md).
