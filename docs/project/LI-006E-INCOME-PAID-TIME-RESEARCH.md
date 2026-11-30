@@ -79,3 +79,27 @@ Request original three JSON files saved from the previous PowerShell download, a
 - `https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/lc_nnum2_r2/A.GE10.FT.HP_SAL_AVG.B-N.HR_SAL.PL+NL?format=TSV&startPeriod=2020&endPeriod=2020`
 
 All three direct alternate requests were attempted through reviewer web access on 2026-11-30; inaccessible, no response obtained. This does not establish a publisher outage or validate the request keys. Preserve downloaded bytes, file digests, HTTP status, URLs and retrieval timestamps where available. Verify both values and flags across formats; do not resolve discrepancies by overwriting. Eurostat [reuse notice](https://ec.europa.eu/eurostat/help/copyright-notice) checked again: reuse with attribution generally permitted, identifiable third-party rights excepted; OECD-origin earnings methodology and source-specific approval remain open. After provenance reconciliation, require explicit operator decision on proxy population assumptions before implementing any source-backed scenario. No code, UI, registry or curated manifest changes, no regression/browser tests in this research update.
+
+## 2026-11-30 — Independent TSV format reconciliation
+
+The operator uploaded three filtered TSV files following the alternate SDMX requests above. Python read the original uploaded file bytes, calculated SHA-256, decoded UTF-8 (optional BOM), parsed tab-delimited rows, required the exact dimension header and single 2020 column, and compared the exact unique coordinate sets and decimal values with the previously pasted JSON-stat responses. Each value field contains precisely one numeric token and no observation flag. All four values, dimensions and absence of flags match the earlier JSON-stat text. No missing or extra rows. This establishes cross-format reconciliation of the supplied evidence; it does not independently establish the transport origin of either response.
+
+| File | Bytes | SHA-256 | Matching cells |
+| --- | ---: | --- | ---: |
+| income_PL.tsv | 88 | `979e62a9fb0a9ce9cf7bc5e189ab92bb82a60815bc8c3bd3125cfca923cf0335` | 1/1 |
+| income_NL.tsv | 88 | `726e3da0754d71c38ed3f5943a5e26ad5833458d11f55a3764994acc3391cd68` | 1/1 |
+| paid_hours_PL_NL.tsv | 152 | `55bce0790bf4d8ef4d0c2090e69dae6e8bcee5c3a39d19e10002a0a332172afb` | 2/2 |
+
+Reconciled coordinates:
+- A,NAC,NET,P1_NCH_AW100,PL / 2020 = 50545.14
+- A,EUR,NET,P1_NCH_AW100,NL / 2020 = 39142.87
+- A,GE10,FT,HP_SAL_AVG,B-N,HR_SAL,PL / 2020 = 2021
+- A,GE10,FT,HP_SAL_AVG,B-N,HR_SAL,NL / 2020 = 2070
+
+Python Decimal independently reproduced 25.01 PLN/h and 18.91 EUR/h using division followed by ROUND_HALF_UP to two decimal places. Results remain exploratory ratios, not measured wages. The three original JSON files were not uploaded; their raw-byte digests and the exact retrieval timestamps and HTTP/transport evidence remain unavailable. The original TSV files are not committed; hashes and exact selected coordinates are recorded here. No new source rights clearance is asserted.
+
+### Proposed operator decision (not yet granted)
+
+Accept the four-cell reconciliation as research evidence, and explicitly authorize implementation of a *source-backed reference-worker scenario* with a proxy denominator, not a population-matched observed wage. Limit to PL/NL 2020, the single childless 100% average-wage model and the above full-time B–N GE10 annual paid-hours data. Show numerator and denominator separately, expose differences in population and national wage/overtime definitions, keep exact input decimals, show modeled rates rounded only for display. A user-entered hypothetical local-currency cost may be converted into equivalent paid hours by cost × annual paid hours / annual modeled net earnings, using unrounded operands; it is not an official observed price. No PPS conversion, official household remainder, other years or production publication. Source-specific reuse and provenance policy must be resolved before admission; retain the missing JSON provenance explicitly or obtain the original files. Keep existing accepted descriptive data and hypothetical engine behavior unchanged. Require tests for correct exact arithmetic, zero/negative inputs, mismatched country/currency/year, missing or flagged observations, separation from descriptive PPS and production manifests, and full static/browser checks before publication. Implementation and publication gates remain separate.
+
+**Gate update:** value/coordinate/flag reconciliation PASS 4/4; TSV-byte integrity recorded 3/3; original JSON byte provenance OPEN; population proxy decision and reuse OPEN. PR #20 remains documentation/research only. No engine/UI/manifest changes, no full regression or browser run.
