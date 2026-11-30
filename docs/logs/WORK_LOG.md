@@ -416,3 +416,11 @@ See [WORK_PROTOCOL](../governance/WORK_PROTOCOL.md) for required fields; see [HA
 - **Checkpoint:** PR #19 merged at `2c70a5ad9bee6bac62e2e479a1115e6207f70024`; main identical. Original TSV/ZIP independently reread, 24/24 values and flags; acceptance metadata and 72/72 localized PPS cells checked before merge; three descriptive versions, zero calculation versions. Deployment not independently confirmed; full regression/browser not rerun.
 - **Scope/evidence:** [LI-006E contract](../project/LI-006E-INCOME-PAID-TIME-RESEARCH.md); earn_nt_net model and lc_nnum2_r2 annual paid-hours candidate; specific proposed worker profile, four target coordinates and official acquisition links. OECD country descriptions reveal potential population/overtime mismatch; no claim of exact match. Direct data access unsuccessful, 0/4 cells retrieved; source-specific rights and scenario acceptance open.
 - **Result:** source research started; no numerical model output, code, registry, manifest or dashboard edits. Draft PR for review and continuation upon original Eurostat export retrieval. No calculation or final release authorization.
+
+## LI-LOG-0042 — Receive paid-hours research response
+
+- **Date:** 2026-11-30.
+- **Contributor:** operator supplied JSON-stat text; ChatGPT (GPT-6.2, GitHub connector).
+- **Baseline:** PR #20 draft head `ebd7170acf0d2aed6d6c7374e9fc65e567e2cc04`; main `2c70a5ad9bee6bac62e2e479a1115e6207f70024` unchanged.
+- **Evidence:** LC_NNUM2_R2 response axes and labels match the proposed 2020 A/GE10/FT/HP_SAL_AVG/B-N/HR_SAL scope. Geo map NL=0, PL=1; values NL 2070, PL 2021. No missing positions reported; status member absent. See [source contract](../project/LI-006E-INCOME-PAID-TIME-RESEARCH.md). Original response bytes and retrieval timestamp not supplied; independent export reconciliation pending. Two of four target values received.
+- **Scope/result:** research documentation only; both net earnings responses pending, no numerical promotion or code/manifest/UI changes. No tests run for this documentation update.
