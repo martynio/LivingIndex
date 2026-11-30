@@ -440,3 +440,11 @@ See [WORK_PROTOCOL](../governance/WORK_PROTOCOL.md) for required fields; see [HA
 - **Baseline:** PR #20 draft head `df44a57f5d6cd7c9a077d52126eee07d1a8f339e`; main `2c70a5ad9bee6bac62e2e479a1115e6207f70024` unchanged at start.
 - **Evidence:** exact headers, 2020 column, unique coordinate sets, values and absent flags checked against pasted JSON-stat: 4/4 PASS; three original TSV byte SHA-256 digests recorded in [LI-006E research](../project/LI-006E-INCOME-PAID-TIME-RESEARCH.md). Python Decimal half-up independently reproduces exploratory ratios 25.01 PLN/h and 18.91 EUR/h. Original JSON files and retrieval timestamps/transport evidence not supplied. No raw file publication or new source rights clearance.
 - **Scope/result:** documentation, status, handoff and append-only log. Cross-format reconciliation PASS; original JSON provenance and proxy decision/source rights remain OPEN. Proposed bounded reference-worker scenario for explicit operator acceptance. No engine/registry/manifest/UI changes, no full regression/browser run, no merge or admission.
+
+## LI-LOG-0045 — Operator accepts proxy scenario and isolated reference engine implemented
+
+- **Date:** 2026-11-30.
+- **Contributor:** operator explicit decision; ChatGPT (GPT-6.2, local Python, GitHub connector, Eurostat/OECD web review).
+- **Baseline:** PR #20 reviewed head `e3974d048ffb7499138a045a1508db3aeb594754`; main `2c70a5ad9bee6bac62e2e479a1115e6207f70024`. Operator authorized nonproduction reference implementation, not merge or publication.
+- **Evidence:** re-opened original TSVs, 3/3 SHA-256 match. Eurostat and OECD reuse terms reviewed; noncommercial research-only disposition with attribution, original JSON byte provenance and commercial/production rights open. See [contract](../project/LI-006E-INCOME-PAID-TIME-RESEARCH.md).
+- **Implementation:** scripts/reference_worker.py, tests/test_reference_worker.py, code checkpoint `0f0c4091f73a693b08907ffe3388f0da3a8cebe1`; isolated pinned-source model, no curated/engine/dashboard/registry modifications. Local new suite 6/6 PASS including actual TSV PL/NL; Git blobs match tested code. Full repo regression/browser NOT RUN. Dashboard integration remains next tranche; no merge or deployment.
