@@ -61,3 +61,7 @@ Operator approved the proxy scenario and reconciled research values. Isolated lo
 ## LI-006E.2 local dashboard integration — 2026-11-30
 
 [Contract and verification](LI-006E-INCOME-PAID-TIME-RESEARCH.md): fourth loopback-only reference mode staged in all three locales, versioned frozen values verified against pinned actual TSV files. 6/6 Python, 83/83 new JS, 514/514 reference parity, 61/61 existing JS assertions PASS. Committed-source read-back checks passed; 87 existing displayed national/PPS cells unchanged. Full checkout blocked by Git DNS; Chromium loopback navigation blocked by administrator. Full shell, browser and repository regression gates OPEN. PR #20 unmerged, no production approval or deployment; public-host UI guard is not access control.
+
+## LI-006E.3 qualification — 2026-12-01
+
+Hosted regression run 46707981934: 51 Python PASS, 1 external-file skip, 144 JS assertions PASS, 500 legacy parity PASS; unsupported Ubuntu 26.04 browser installation failed. Retry 46708217288 on Ubuntu 24.04: regression and full static shell success, Chromium installation in progress at checkpoint. Local exact-blob actual-source suite 6/6 and reference parity 514/514 PASS, three TSV digests match. Browser gate OPEN. Temporary qualification workflow must be removed before merge. No application/data change, merge or deployment. See [contract](LI-006E-INCOME-PAID-TIME-RESEARCH.md).
