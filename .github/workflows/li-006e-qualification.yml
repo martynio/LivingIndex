@@ -1,0 +1,51 @@
+name: LI-006E temporary qualification
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    branches: [main]
+    paths:
+      - '.github/workflows/li-006e-qualification.yml'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'web/**'
+      - 'data/curated/**'
+      - 'docs/research/SOURCE_REGISTRY.csv'
+
+permissions:
+  contents: read
+
+jobs:
+  qualification:
+    if: github.event.pull_request.number == 20 && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out exact candidate
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Verify checkout
+        env:
+          EXPECTED: ${{ github.event.pull_request.head.sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXPECTED"
+          git status --short
+      - name: Offline Python regression (external source replay excluded)
+        run: python3 -m unittest discover -s tests -v
+      - name: JavaScript regression
+        run: |
+          node tests/test_dashboard.cjs
+          node tests/test_reference_dashboard.cjs
+          python3 tests/verify_dashboard_parity.py
+      - name: Install test dependencies
+        run: |
+          python3 -m venv "$RUNNER_TEMP/li006e-venv"
+          "$RUNNER_TEMP/li006e-venv/bin/python" -m pip install beautifulsoup4==4.13.4 playwright==1.51.0
+      - name: Static shell
+        run: '"$RUNNER_TEMP/li006e-venv/bin/python" tests/verify_web_shell.py "$RUNNER_TEMP/li006e-static" --static-only'
+      - name: Install Chromium
+        run: '"$RUNNER_TEMP/li006e-venv/bin/python" -m playwright install --with-deps chromium'
+      - name: Full browser shell (local only)
+        run: '"$RUNNER_TEMP/li006e-venv/bin/python" tests/verify_web_shell.py "$RUNNER_TEMP/li006e-browser"'
