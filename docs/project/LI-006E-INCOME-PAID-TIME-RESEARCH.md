@@ -157,3 +157,28 @@ Operator authorized continuation of technical qualification. Main remained at `2
 - Independently copied the four exact reference engine/test/JS/parity blobs from GitHub to an isolated local directory, verified Git blob SHA-1 against connector reads, rechecked all three original TSV SHA-256 values, and executed `LI006E_SOURCE_DIR=/mnt/data python -m unittest discover -s tests -v` (6/6 PASS, no skip) and `LI006E_SOURCE_DIR=/mnt/data python tests/verify_reference_dashboard_parity.py` (514/514 PASS). This covers the actual-source test skipped on Actions without publishing source files. Local full checkout still unavailable. No application or data edits in this qualification tranche.
 
 Gate remains OPEN until browser run conclusion and logs are checked. Inspect any actual failure and fix only its cause; remove temporary workflow after qualification, verify tested application/test blobs unchanged, and record exact run evidence. Native zoom/manual accessibility and operator visual acceptance are separate. No merge, production publication or historical phase authorized. Source provenance and commercial rights caveats unchanged.
+
+## 2026-12-09 — LI-006E.3 technical qualification closeout
+
+Operator explicitly authorized closing qualification, recording evidence, removing temporary workflow and preparing PR #20 for review, without merge or publication. This supersedes the pending automated-browser status recorded in LI-LOG-0047, not the remaining operator or production gates.
+
+The completed [GitHub Actions run 46708217288](https://github.com/martynio/LivingIndex/actions/runs/46708217288), job 142860172124, tested exact head `cedce2ee6de93b43811aa4d95aeb43dc28f7f721` on Ubuntu 24.04 on 2026-12-01. On 2026-12-09 the job conclusion and every step were independently read back as success, and final job logs confirmed:
+
+| Check | Observed outcome |
+| --- | --- |
+| Python discovery | 52 discovered, 51 passed, 1 skipped (external original TSV not on runner) |
+| JavaScript legacy arithmetic and mock DOM | 22 + 39 passed |
+| JavaScript reference arithmetic and mock DOM | 83 passed |
+| Legacy Python/JS deterministic parity | 500 passed |
+| Static page and relative link/asset checks | 27 pages, 453 checks |
+| Chromium page/viewport checks | 162 passed |
+| Accessibility-tree checks | 27 passed |
+| Keyboard checks | 9 passed |
+| CSS zoom 200% checks | 27 passed |
+| Network/console/storage errors | empty list (0) |
+
+Prior exact-source local qualification recorded in LI-LOG-0047: 6/6 reference Python tests with no skip, 514/514 Python/JS reference parity cases and three original TSV SHA-256 digests verified. Those tests were not rerun on December 9; their evidence carries forward only because the application, source manifest and tests are unchanged. Do not sum overlapping unit suites as independent tests. CSS zoom and AX-tree checks do not substitute for native browser zoom, a full accessibility audit or visual acceptance.
+
+The temporary workflow was deleted at `9e6c6dbddfa616fa4286e486900dd900ec4ed048`. Compared to tested head, only four qualification documentation files and removal of the temporary workflow were present at this checkpoint. The final closeout changes documentation only; no application, test, source registry, curated data or eligibility changes. The workflow is absent from the proposed diff against main. The qualification run remains available as historical evidence, not a new check on the documentation-only head.
+
+**Disposition:** automated technical qualification PASS; operator visual/functional acceptance pending. PR #20 is prepared for review as a local-only, noncommercial research preview. No merge or deployment authorized. Main remains `2c70a5ad9bee6bac62e2e479a1115e6207f70024`; three accepted descriptive versions, no approved calculation versions. Original JSON bytes/transport, production and commercial data rights, final legal review and manual accessibility acceptance remain open. Local hostname gating is not security/access control; no publication is implied. Do not begin a dependent implementation before operator acceptance and checkpoint.
