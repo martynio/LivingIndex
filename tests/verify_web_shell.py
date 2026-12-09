@@ -35,7 +35,15 @@ def static():
         elif route=='dashboard':
             assert len(scripts)==1 and scripts[0].get('src')==('' if lang=='en' else '../')+'assets/js/dashboard.js',rel
             assert scripts[0].has_attr('defer') and not scripts[0].get_text(strip=True),rel
-            assert {x['id'] for x in s.select('#panel-budget,#panel-pps,#panel-time')}=={'panel-budget','panel-pps','panel-time'},rel
+            assert {x['id'] for x in s.select('#panel-budget,#panel-pps,#panel-time,#panel-reference')}=={'panel-budget','panel-pps','panel-time','panel-reference'},rel
+            reference=s.select_one('#panel-reference')
+            option=s.select_one('#dashboard-mode #reference-mode-option')
+            assert option and option['value']=='reference' and option.has_attr('hidden') and option.has_attr('disabled'),rel
+            assert reference.has_attr('hidden') and reference['data-version']=='reference-worker-01-pl-nl-2020-v1' and reference['data-year']=='2020' and reference['data-production-eligible']=='false',rel
+            assert {x['value'] for x in reference.select('#reference-country option')}=={'PL','NL'},rel
+            assert len(reference.select('input'))==1 and reference.select_one('#reference-cost')['autocomplete']=='off',rel
+            assert not reference.find_all(['form','script']),rel
+            assert {x['href'] for x in reference.select('a[href]')}=={'https://doi.org/10.2908/EARN_NT_NET','https://doi.org/10.2908/LC_NNUM2_R2','https://ec.europa.eu/eurostat/help/copyright-notice'},rel
             assert len(s.select('#pps-category option'))==12,rel
             data_dir=ROOT.parent/'data/curated'
             inventory=json.loads((data_dir/'manifest.json').read_text(encoding='utf-8'))
@@ -88,6 +96,9 @@ def static():
                 continue
             if route=='dashboard' and h in ("https://stat.gov.pl/files/gfx/portalinformacyjny/pl/defaultaktualnosci/5486/9/15/1/budzety_gospodarstw_domowych_w_2020.pdf","https://stat.gov.pl/download/gfx/portalinformacyjny/pl/defaultaktualnosci/5486/3/20/1/sytuacja_gospodarstw_domowych_w_2020_w_swietle_wynikow_badania_budzetow_gospodarstw_domowych.pdf","https://bip.stat.gov.pl/kontakt/ponowne-wykorzystywanie-informacji-sektora-publicznego/?pdf=1"):
                 assert a.name=='a' and a.find_parent(id='gus-descriptive-preview') and 'noreferrer' in a.get('rel',[]),rel
+                continue
+            if route=='dashboard' and h in ("https://doi.org/10.2908/EARN_NT_NET","https://doi.org/10.2908/LC_NNUM2_R2","https://ec.europa.eu/eurostat/help/copyright-notice") and a.find_parent(id='panel-reference'):
+                assert a.name=='a' and 'noreferrer' in a.get('rel',[]),rel
                 continue
             if route=='dashboard' and h in ("https://ec.europa.eu/eurostat/databrowser/product/view/hbs_exp_t121?lang=en","https://ec.europa.eu/eurostat/help/copyright-notice"):
                 assert a.name=='a' and a.find_parent(id='pps-descriptive-preview') and 'noreferrer' in a.get('rel',[]),rel
@@ -162,6 +173,20 @@ def browser_checks(out):
                             assert page.locator('#time-equivalent').inner_text() in ('8.00 h','8,00 h')
                             page.locator('#time-hours').fill('0')
                             assert not page.locator('#time-results').is_visible()
+                            page.locator('#dashboard-mode').select_option('reference')
+                            assert page.locator('#panel-reference').is_visible() and not page.locator('#panel-time').is_visible()
+                            assert page.locator('#reference-rate').inner_text() in ('25.01 PLN/h','25,01 PLN/h')
+                            page.locator('#reference-cost').fill('100')
+                            assert page.locator('#reference-equivalent').inner_text() in ('4.00 h','4,00 h')
+                            page.locator('#reference-country').select_option('NL')
+                            assert page.locator('#reference-cost').input_value()=='' and not page.locator('#reference-results').is_visible()
+                            assert page.locator('#reference-rate').inner_text() in ('18.91 EUR/h','18,91 EUR/h')
+                            page.locator('#reference-cost').fill('100')
+                            assert page.locator('#reference-equivalent').inner_text() in ('5.29 h','5,29 h')
+                            page.locator('#reference-cost').fill('-1')
+                            assert not page.locator('#reference-results').is_visible()
+                            page.locator('#reference-clear').click()
+                            assert page.locator('#reference-cost').input_value()==''
                         checks+=1
                         if width==768 and prefix=='':
                             roles=[n.get('role',{}).get('value') for n in cdp.send('Accessibility.getFullAXTree')['nodes'] if not n.get('ignored')]

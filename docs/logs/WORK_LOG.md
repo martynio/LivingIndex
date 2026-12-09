@@ -408,3 +408,69 @@ See [WORK_PROTOCOL](../governance/WORK_PROTOCOL.md) for required fields; see [HA
 - **Contributor:** explicit operator decision; ChatGPT (GPT-6.2, GitHub connector, local Python).
 - **Baseline:** reviewed PR #19 head `7d42ed8bf9a660180a53f3af6ffaa76775cbac56`, main `ceaad5367c8f5b5c02f2cc516041973dfe2c2f71`.
 - **Evidence:** re-read original uploaded TSV/ZIP, matching SHA-256 hashes and 24/24 coordinates, values and flags. Decision limited to the exact descriptive version; manifest, snapshot, registry, three locale labels and status updated. No changed source values, no production calculation approval. Merge authorized; LI-006E next after checkpoint.
+
+## LI-LOG-0041 — Verify PPS acceptance merge and start LI-006E
+
+- **Date:** 2026-11-29.
+- **Contributor:** operator authorized PR #19 merge and LI-006E; ChatGPT (GPT-6.2, local Python, GitHub connector, official publisher web review).
+- **Checkpoint:** PR #19 merged at `2c70a5ad9bee6bac62e2e479a1115e6207f70024`; main identical. Original TSV/ZIP independently reread, 24/24 values and flags; acceptance metadata and 72/72 localized PPS cells checked before merge; three descriptive versions, zero calculation versions. Deployment not independently confirmed; full regression/browser not rerun.
+- **Scope/evidence:** [LI-006E contract](../project/LI-006E-INCOME-PAID-TIME-RESEARCH.md); earn_nt_net model and lc_nnum2_r2 annual paid-hours candidate; specific proposed worker profile, four target coordinates and official acquisition links. OECD country descriptions reveal potential population/overtime mismatch; no claim of exact match. Direct data access unsuccessful, 0/4 cells retrieved; source-specific rights and scenario acceptance open.
+- **Result:** source research started; no numerical model output, code, registry, manifest or dashboard edits. Draft PR for review and continuation upon original Eurostat export retrieval. No calculation or final release authorization.
+
+## LI-LOG-0042 — Receive paid-hours research response
+
+- **Date:** 2026-11-30.
+- **Contributor:** operator supplied JSON-stat text; ChatGPT (GPT-6.2, GitHub connector).
+- **Baseline:** PR #20 draft head `ebd7170acf0d2aed6d6c7374e9fc65e567e2cc04`; main `2c70a5ad9bee6bac62e2e479a1115e6207f70024` unchanged.
+- **Evidence:** LC_NNUM2_R2 response axes and labels match the proposed 2020 A/GE10/FT/HP_SAL_AVG/B-N/HR_SAL scope. Geo map NL=0, PL=1; values NL 2070, PL 2021. No missing positions reported; status member absent. See [source contract](../project/LI-006E-INCOME-PAID-TIME-RESEARCH.md). Original response bytes and retrieval timestamp not supplied; independent export reconciliation pending. Two of four target values received.
+- **Scope/result:** research documentation only; both net earnings responses pending, no numerical promotion or code/manifest/UI changes. No tests run for this documentation update.
+
+## LI-LOG-0043 — Receive both modeled net earnings responses
+
+- **Date:** 2026-11-30.
+- **Contributor:** operator supplied JSON-stat text; ChatGPT (GPT-6.2, GitHub connector, integer-cent JS arithmetic, official web review).
+- **Baseline:** PR #20 draft head `dadbdc736e31e3d95e96f645150c8533c2662d09`; main `2c70a5ad9bee6bac62e2e479a1115e6207f70024` unchanged at start.
+- **Evidence:** EARN_NT_NET A/NET/P1_NCH_AW100/2020, PL NAC 50545.14 and NL EUR 39142.87, both index 0; no status member or missing positions. With previously supplied LCS values 2021 and 2070, exploratory rates 25.01 PLN/h and 18.91 EUR/h checked using integer-cent half-up arithmetic. Four of four target values received. Original bytes, retrieval timestamp and independent TSV reconciliation not verified. Direct alternate SDMX queries inaccessible; exact proposed request keys still require response validation. General Eurostat reuse terms reviewed again; third-party exceptions and scenario scope remain open.
+- **Scope:** [LI-006E research](../project/LI-006E-INCOME-PAID-TIME-RESEARCH.md), status, handoff and append-only log. No engine, curated manifest, registry or UI changes; no full tests run. Draft stays open, no approval or merge. Next reconcile original files/alternate TSV exports, then explicitly decide proxy scenario assumptions.
+
+## LI-LOG-0044 — Reconcile LI-006E filtered TSV exports
+
+- **Date:** 2026-11-30.
+- **Contributor:** operator supplied three TSV files; ChatGPT (GPT-6.2, local Python csv/hashlib/Decimal, GitHub connector).
+- **Baseline:** PR #20 draft head `df44a57f5d6cd7c9a077d52126eee07d1a8f339e`; main `2c70a5ad9bee6bac62e2e479a1115e6207f70024` unchanged at start.
+- **Evidence:** exact headers, 2020 column, unique coordinate sets, values and absent flags checked against pasted JSON-stat: 4/4 PASS; three original TSV byte SHA-256 digests recorded in [LI-006E research](../project/LI-006E-INCOME-PAID-TIME-RESEARCH.md). Python Decimal half-up independently reproduces exploratory ratios 25.01 PLN/h and 18.91 EUR/h. Original JSON files and retrieval timestamps/transport evidence not supplied. No raw file publication or new source rights clearance.
+- **Scope/result:** documentation, status, handoff and append-only log. Cross-format reconciliation PASS; original JSON provenance and proxy decision/source rights remain OPEN. Proposed bounded reference-worker scenario for explicit operator acceptance. No engine/registry/manifest/UI changes, no full regression/browser run, no merge or admission.
+
+## LI-LOG-0045 — Operator accepts proxy scenario and isolated reference engine implemented
+
+- **Date:** 2026-11-30.
+- **Contributor:** operator explicit decision; ChatGPT (GPT-6.2, local Python, GitHub connector, Eurostat/OECD web review).
+- **Baseline:** PR #20 reviewed head `e3974d048ffb7499138a045a1508db3aeb594754`; main `2c70a5ad9bee6bac62e2e479a1115e6207f70024`. Operator authorized nonproduction reference implementation, not merge or publication.
+- **Evidence:** re-opened original TSVs, 3/3 SHA-256 match. Eurostat and OECD reuse terms reviewed; noncommercial research-only disposition with attribution, original JSON byte provenance and commercial/production rights open. See [contract](../project/LI-006E-INCOME-PAID-TIME-RESEARCH.md).
+- **Implementation:** scripts/reference_worker.py, tests/test_reference_worker.py, code checkpoint `0f0c4091f73a693b08907ffe3388f0da3a8cebe1`; isolated pinned-source model, no curated/engine/dashboard/registry modifications. Local new suite 6/6 PASS including actual TSV PL/NL; Git blobs match tested code. Full repo regression/browser NOT RUN. Dashboard integration remains next tranche; no merge or deployment.
+
+## LI-LOG-0046 — Reference-worker local dashboard integration
+
+- **Date:** 2026-11-30.
+- **Contributor:** operator continuation authorization; ChatGPT (GPT-6.2, GitHub connector, local Python/Node/Playwright).
+- **Baseline:** PR #20 reviewed checkpoint `672d7ab1ef10103d509a1108252fbdb96b19f9f0`; main `2c70a5ad9bee6bac62e2e479a1115e6207f70024` unchanged. No merge or production publication authorized.
+- **Scope:** dashboard.js, three localized dashboards, new reference JS and parity tests, extended shell verifier, documentation/status/roadmap/handoff. Fourth mode enabled only on exact loopback host; frozen values verified against external pinned TSVs, not rehashed by browser. Explicit proxy/currency/year/rights/provenance caveats; production and calculation eligibility false. No registry, existing Python engine, curated manifest, CI or raw data changes.
+- **Evidence:** implementation/test checkpoint `bfe2a86a72cde317f843d37d99f1c0d04e7d3474`; 3/3 TSV digests, 6/6 Python tests, 83/83 new JS, 514/514 Python/JS reference parity, 22+39 existing JS assertions PASS. Six exact tested source/test Git blobs matched. Connector read-back 3/3 panels, 9/9 links, existing 15 national and 72 PPS cells unchanged. Full static verifier, full Python regression and legacy parity NOT RUN; complete checkout DNS failure; actual Chromium navigation failed `ERR_BLOCKED_BY_ADMINISTRATOR`, zero browser cases passed. No deployment. See [contract](../project/LI-006E-INCOME-PAID-TIME-RESEARCH.md).
+- **Result/handoff:** local implementation staged for review; full regression/browser and operator approval remain open. No merge, commercial reuse or production promotion.
+
+## LI-LOG-0047 — Hosted qualification and exact-source local replay
+
+- **Date:** 2026-12-01.
+- **Contributor:** operator continuation; ChatGPT (GPT-6.2, GitHub connector, local Python/Node, GitHub Actions).
+- **Baseline:** PR #20 `b4bef7c48d6b443cab239bd3c159295e434123e5`; main `2c70a5ad9bee6bac62e2e479a1115e6207f70024` unchanged. Local Git DNS failure persists.
+- **Scope:** temporary PR-20-only read-only qualification workflow, no deployment or raw source upload. First run 46707981934 passed 51 Python (1 skipped), 144 JS and 500 legacy parity; browser dependency install failed on Ubuntu 26.04. Retry 46708217288 on Ubuntu 24.04 (head `cedce2ee6de93b43811aa4d95aeb43dc28f7f721`) passed regression and static shell; Chromium install in progress, browser pending as recorded. Exact local four Git blobs and three source SHA-256 checked, 6/6 Python and 514/514 reference parity PASS with actual original TSVs.
+- **Result:** application/data unchanged, no merge. Browser qualification OPEN; inspect final logs before accepting. Remove temporary workflow before merge; retain separate production/rights and operator review gates. [Evidence](../project/LI-006E-INCOME-PAID-TIME-RESEARCH.md).
+
+## LI-LOG-0048 — Close LI-006E automated qualification and prepare operator review
+
+- **Date:** 2026-12-09.
+- **Contributor:** operator explicit closeout authorization; ChatGPT (GPT-6.2, GitHub connector, completed GitHub Actions evidence).
+- **Baseline:** PR #20 `e9dff6f11bb58506c4f61b5a98cdb54a933507b9`; tested head `cedce2ee6de93b43811aa4d95aeb43dc28f7f721`; main `2c70a5ad9bee6bac62e2e479a1115e6207f70024`. No merge or publication authorized.
+- **Evidence:** successful run 46708217288 / job 142860172124, completed December 1, final logs and job steps independently checked. 51 Python PASS / 1 external TSV skip, 144 JS PASS, 500 legacy parity PASS, 27 pages / 453 relative link-asset checks, 162 browser, 27 AX tree, 9 keyboard, 27 CSS zoom PASS; 0 network/console/storage errors. Prior exact-source local 6/6 and 514/514 evidence from LI-LOG-0047 retained; not rerun in closeout.
+- **Scope:** temporary workflow deleted at `9e6c6dbddfa616fa4286e486900dd900ec4ed048`; compared to tested head only qualification documentation and workflow deletion, no application/test/data changes. Updated source contract, project status, roadmap, append-only log and handoff. [Evidence](../project/LI-006E-INCOME-PAID-TIME-RESEARCH.md).
+- **Result/handoff:** automated technical qualification PASS; prepare PR #20 for operator review, not operator acceptance. Final checkpoint recorded by Git commit and PR. Manual visual/accessibility review, source provenance and production/commercial rights remain open. No merge, deployment, production calculation admission or next-phase execution.

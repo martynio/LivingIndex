@@ -45,3 +45,7 @@ Read-back at implementation checkpoint `bc303f7317a9a4c30a588f6090e1d07fcf1ae865
 ## Operator decision — 2026-11-29
 
 Operator explicitly accepted PR #19 at reviewed head `7d42ed8bf9a660180a53f3af6ffaa76775cbac56` and eurostat-hbs-exp-t121-pl-nl-2020-v1 for descriptive display only. Local Python independently reread original TSV and ZIP, recomputed both file hashes and report hash, and confirmed 24/24 unique coordinates, values and flags; all observations preserved. Snapshot, manifest, three locale labels and registry record acceptance. Both eligibility flags remain false; approved_versions remains empty. Merge authorized, followed by LI-006E source and model research. No acceptance of calculated results or final release.
+
+## Verified merge checkpoint — 2026-11-29
+
+PR #19 merged at `2c70a5ad9bee6bac62e2e479a1115e6207f70024`; compare against main returned identical, no divergence. Accepted descriptive versions CBS, GUS and PPS; 29 observations, no calculation input approval. Pages deployment not independently confirmed. LI-006E separately authorized; see [source contract](LI-006E-INCOME-PAID-TIME-RESEARCH.md).

@@ -50,3 +50,11 @@ Shell verifier extended to check GUS snapshot values, manifest membership, fixed
 ## LI-006D
 
 The shell verifier additionally checks the fixed PPS candidate, exact 24 keyed values in each localized table, 12 rows, source/reuse links and manifest flags; browser checks include table visibility. Full shell/browser runs are still required. See [review](../docs/project/LI-006D-PPS-ADMISSION-REVIEW.md) for actual Python TSV/report reconciliation and committed-source checks.
+
+## LI-006E isolated reference-worker model
+
+Run `python -m unittest discover -s tests -p 'test_reference_worker.py' -v` for parser and rejection checks. For actual-source replay set `LI006E_SOURCE_DIR` to the directory containing the three original TSV files (income_PL.tsv, income_NL.tsv, paid_hours_PL_NL.tsv). Without that environment variable the actual-source test is explicitly skipped. Run the same command with the variable set to exercise both countries and hypothetical cost arithmetic. Original source files remain external to Git; their exact SHA-256 digests are pinned. The model is research-only, not wired to the dashboard or approved manifest. See [contract](../docs/project/LI-006E-INCOME-PAID-TIME-RESEARCH.md).
+
+### LI-006E.2 reference dashboard
+
+Run `node tests/test_reference_dashboard.cjs` (83 assertions: arithmetic, locale state, guard and invalid inputs). Set `LI006E_SOURCE_DIR` to the external directory with the original TSV files, then run `python tests/verify_reference_dashboard_parity.py` (514 deterministic cost cases, exact comparison to pinned-file Python engine). The browser uses a frozen reference version, not runtime TSV loading. Run the unchanged legacy `node tests/test_dashboard.cjs`, `python tests/verify_dashboard_parity.py`, Python regression suites, and `python tests/verify_web_shell.py evidence/li-006e --static-only` plus full `python tests/verify_web_shell.py evidence/li-006e`. The latter now checks actual reference mode on loopback. For manual review: `python -m http.server 8765 --bind 127.0.0.1 --directory web` and open `http://127.0.0.1:8765/dashboard.html`. The local host guard is not access control. Do not deploy the branch or publish raw source files. See [observed evidence](../docs/project/LI-006E-INCOME-PAID-TIME-RESEARCH.md) for what actually ran and remaining gates.
