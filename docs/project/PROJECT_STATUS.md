@@ -1,6 +1,6 @@
 # Living Index — current project status
 
-**Updated:** 2026-11-29 · **Status scope:** public GitHub repository `martynio/LivingIndex`
+**Updated:** 2026-12-26 · **Status scope:** public GitHub repository `martynio/LivingIndex`
 
 ## Current snapshot
 
@@ -69,3 +69,7 @@ Hosted regression run 46707981934: 51 Python PASS, 1 external-file skip, 144 JS 
 ## LI-006E.3 qualification closeout — 2026-12-09
 
 **AUTOMATED TECHNICAL QUALIFICATION PASS / OPERATOR REVIEW PENDING.** [Successful run 46708217288](https://github.com/martynio/LivingIndex/actions/runs/46708217288), completed December 1, independently verified from final logs: 51 Python passed (1 external-file skip), 144 JS assertions, 500 legacy parity, 27 static pages / 453 relative link-asset checks, 162 browser page-viewport, 27 accessibility-tree, 9 keyboard, 27 CSS zoom checks, zero network/console/storage errors. Earlier local 6/6 actual-source Python and 514/514 reference parity evidence retained, not rerun today. Temporary workflow deleted at `9e6c6dbddfa616fa4286e486900dd900ec4ed048`. Code/test/data unchanged versus tested head. Automated browser evidence on candidate supersedes prior pending status; manual/native zoom and operator acceptance remain open. No merge, production eligibility or deployment. [Closeout evidence](LI-006E-INCOME-PAID-TIME-RESEARCH.md).
+
+## 2026-12-26 — Authorized main development-preview integration
+
+The operator requested a working portal on main. Fresh regression on exact PR #20 head `f8ba3be4de51796e3d5732b967c9ca0034576259` passed (51 Python + one original-TSV skip, 144 JS, 500 parity, 27 pages / 453 links/assets, 162 real browser, 27 accessibility-tree, 9 keyboard, 27 CSS zoom; zero network/console/storage errors). This verifies the existing development preview and local reference UI, not production admission. See LI-LOG-0049. Confirm the merge, deployed SHA and HTTP behavior separately. Public main retains the existing preview markers and descriptive-only values; the reference-worker UI is loopback-only. Final legal review, production/commercial data rights, source JSON transport evidence and operator comprehensive manual review remain open; no new approved calculation input.
