@@ -47,3 +47,9 @@ The Sources route has static localized cards and progressive enhancement via loc
 ## LI-006A dashboard
 
 Open dashboard.html in each locale. Three separate modes: hypothetical national cash budget, PPS research availability, hypothetical worker-hour equivalent. Blank local inputs, no production statistical values, no data transfer or persistence from project code. See [dashboard contract](../docs/project/LI-006A-DASHBOARD-PREVIEW.md). JavaScript and Python parity checks are documented in [tests](../tests/README.md). Browser gate remains open.
+
+## 2026-12-26 — Portal use and main preview integration
+
+The existing main-based GitHub Pages development preview is the intended public entry: [Living Index](https://martynio.github.io/LivingIndex/), [English dashboard](https://martynio.github.io/LivingIndex/web/dashboard.html), [Polish dashboard](https://martynio.github.io/LivingIndex/web/pl/dashboard.html), [Dutch dashboard](https://martynio.github.io/LivingIndex/web/nl/dashboard.html). Public functions remain the hypothetical budget, descriptive PPS and hypothetical work-time modes, with traceable national descriptive values; not an approved production statistical product.
+
+For operator research on the fourth reference-worker mode, run `python -m http.server 8765 --bind 127.0.0.1 --directory web` and open `http://127.0.0.1:8765/pl/dashboard.html` (or English/Dutch counterpart). Its UI is restricted to loopback hostnames and its model is noncommercial research only. This guard is not access control. Fresh verification is recorded under LI-LOG-0049. Deployment and production/source rights remain separate gates.
